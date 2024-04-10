@@ -2,7 +2,7 @@
 
 #### Задача:
 
-- Забрать файлы из репозитория https://gitlab.itfbgroup.ru/aqa-python-18.03.24/aqapythonhw
+- Забрать файлы из репозитория https://gitlab.itfbgroup.ru/aqapythonhw/aqapythonhw
   - books.csv
   - user.json
   - reference.json
