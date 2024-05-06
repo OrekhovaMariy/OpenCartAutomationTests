@@ -7,6 +7,14 @@ from selenium.webdriver.firefox.options import Options as FFOptions
 
 
 def pytest_addoption(parser):
+    """
+    The `pytest_addoption` function in Python adds command-line options for specifying the browser and
+    URL when running tests with pytest.
+    
+    :param parser: In the given code snippet, `parser` is an object that is used to add command-line
+    options for the pytest framework. The `pytest_addoption` function is a hook provided by pytest that
+    allows you to add custom command-line options
+    """
     parser.addoption("--browser", action="store", default="chrome")
     parser.addoption("--url", action="store", default="http://localhost:80")
 

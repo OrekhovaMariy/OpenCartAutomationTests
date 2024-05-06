@@ -1,0 +1,15 @@
+2024-04-30 09:28:27,717 - __main__ - INFO - ====== Started: 1714454907 ======
+2024-04-30 09:28:27,717 - basics_logging.app.math - INFO - Calculating super sum for arguments: 10 and 20
+2024-04-30 09:28:27,717 - basics_logging.app.math - DEBUG - Super sum is: 15.0
+2024-04-30 09:28:27,717 - basics_logging.app.module - ERROR - This is example error
+2024-04-30 09:28:27,718 - basics_logging.app.module - INFO - Creating dict from list ['1', 10, None]
+2024-04-30 09:28:27,718 - basics_logging.app.module - DEBUG - Adding 1 as a key to dict
+2024-04-30 09:28:27,718 - basics_logging.app.module - DEBUG - Current dict is {'1': '1'}
+2024-04-30 09:28:27,718 - basics_logging.app.module - DEBUG - Adding 10 as a key to dict
+2024-04-30 09:28:27,718 - basics_logging.app.module - DEBUG - Current dict is {'1': '1', '10': 10}
+2024-04-30 09:28:27,718 - basics_logging.app.module - DEBUG - Adding None as a key to dict
+2024-04-30 09:28:27,718 - basics_logging.app.module - DEBUG - Current dict is {'1': '1', '10': 10, 'None': None}
+2024-04-30 09:28:27,718 - basics_logging.app.module - INFO - Creating dict finished
+2024-04-30 09:28:27,718 - basics_logging.app.math - INFO - Calculating super sum for arguments: 10 and 211
+2024-04-30 09:28:27,718 - basics_logging.app.math - DEBUG - Super sum is: 10.4739336492891
+2024-04-30 09:28:27,718 - __main__ - INFO - ====== Finished: 1714454907 ======
