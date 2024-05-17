@@ -1,0 +1,12 @@
+"""
+Usage:
+python3 argv.py
+python3 argv.py a b c
+python3 argv.py "aaa aaad" abc
+"""
+import sys
+
+print(sys.argv[0])
+print(len(sys.argv))
+for arg in sys.argv:
+    print(arg)
