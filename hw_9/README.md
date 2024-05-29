@@ -140,8 +140,8 @@
   - Доступ к базе данных:
   - База данных CRM доступна:
 
-    - Через web-интерфейс по адресу http://192.168.30.111/phpmyadmin/ login: user_auto password: crmbdpasswauto
-    - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 192.168.30.111:3306 login: user_auto password: crmbdpasswauto
+    - Через web-интерфейс по адресу http://fckproject.itfbgroup.ru/phpmyadmin login: user_auto password: crmbdpasswauto
+    - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 77.244.210.184:44999 login: user_auto password: crmbdpasswauto
   - Формирование запроса:
 
     - URL Внешнего Портала: https://xn--e1atd.xn--b1aedfedwqbdfbnzkf0oe.xn--p1ai/
@@ -197,8 +197,8 @@
   - Доступ к базе данных:
   - База данных CRM доступна:
 
-    - Через web-интерфейс по адресу http://192.168.30.111/phpmyadmin/ login: user_auto password: crmbdpasswauto
-    - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 192.168.30.111:3306 login: user_auto password: crmbdpasswauto
+    - Через web-интерфейс по адресу http://fckproject.itfbgroup.ru/phpmyadmin login: user_auto password: crmbdpasswauto
+    - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 77.244.210.184:44999 login: user_auto password: crmbdpasswauto
 - Формирование запроса:
 
   - URL Внешнего Портала: https://xn--e1atd.xn--b1aedfedwqbdfbnzkf0oe.xn--p1ai/
@@ -265,8 +265,8 @@
   - В ответ на запрос придет JSON, одно из полей которого будет "id", значение этого поля необходимо будет передавать в каждом запросе к CRM в поле "session".
 - Доступ к базе данных:
 
-  - Через web-интерфейс по адресу http://192.168.30.111/phpmyadmin/ login: user_auto password: crmbdpasswauto
-  - Или с помощью сред разработки DB, поддерживающийх mysql по адресу: 192.168.30.111:3306 login: user_auto password: crmbdpasswauto
+  - Через web-интерфейс по адресу http://fckproject.itfbgroup.ru/phpmyadmin login: user_auto password: crmbdpasswauto
+  - Или с помощью сред разработки DB, поддерживающийх mysql по адресу: 77.244.210.184:44999 login: user_auto password: crmbdpasswauto
 - Формирование запроса:
 
 ```
@@ -319,8 +319,8 @@ rest_data = {
   4. В ответном сообщении CRM передает: id обращения, его поля и статус.
 - Доступ к базе данных:
 
-  - Через web-интерфейс по адресу http://192.168.30.111/phpmyadmin/ login: user_auto password: crmbdpasswauto
-  - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 192.168.30.111:3306 login: user_auto password: crmbdpasswaut
+  - Через web-интерфейс по адресу http://fckproject.itfbgroup.ru/phpmyadmin login: user_auto password: crmbdpasswauto
+  - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 77.244.210.184:44999 login: user_auto password: crmbdpasswaut
 - Предусловие:
 
   - Для авторизации в CRM необходимо получить id сессии.
@@ -398,8 +398,8 @@ rest_data = {
   - В ответ на запрос придет JSON, одно из полей которого будет "id", значение этого поля необходимо будет передавать в каждом запросе к CRM в поле "session".
 - Доступ к базе данных:
 
-  - Через web-интерфейс по адресу http://192.168.30.111/phpmyadmin/ login: user_auto password: crmbdpasswauto
-  - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 192.168.30.111:3306 login: user_auto password: crmbdpasswaut
+  - Через web-интерфейс по адресу http://fckproject.itfbgroup.ru/phpmyadmin login: user_auto password: crmbdpasswauto
+  - Или с помощью сред разработки DB, поддерживающих mysql по адресу: 77.244.210.184:44999 login: user_auto password: crmbdpasswaut
 - Формирование запроса:
 
 ```
