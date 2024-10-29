@@ -20,10 +20,11 @@ EVEN = "even"
 PRIME = "prime"
 
 def is_prime(num: int) -> bool:
-    d = 2
-    while d * d <= num and num % d != 0:
-        d += 1
-    return d * d > num
+    if num > 1:
+        d = 2
+        while d * d <= num and num % d != 0:
+            d += 1
+        return d * d > num
 
 
 def filter_numbers(numbers: list[int], filter_types) -> list[int]:
@@ -45,4 +46,3 @@ def filter_numbers(numbers: list[int], filter_types) -> list[int]:
 
     if filter_types == PRIME:
         return [num for num in numbers if is_prime(num)]
-
