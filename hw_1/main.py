@@ -14,9 +14,6 @@ def power_numbers(*num: int) -> list[int]:
     return [i ** 2 for i in num]
 
 
-print(power_numbers(1, 2, 5, 7) )
-
-
 # filter types
 ODD = "odd"
 EVEN = "even"
@@ -27,14 +24,6 @@ def is_prime(num: int) -> bool:
     while d * d <= num and num % d != 0:
         d += 1
     return d * d > num
-
-
-def is_even(num: int) -> bool:
-    return num % 2 == 0
-
-
-def is_odd(num: int) -> bool:
-    return num % 2 != 0
 
 
 def filter_numbers(numbers: list[int], filter_types) -> list[int]:
@@ -49,15 +38,11 @@ def filter_numbers(numbers: list[int], filter_types) -> list[int]:
     [2, 4]
     """
     if filter_types == ODD:
-        return [num for num in numbers if is_odd(num)]
+        return [num for num in numbers if num % 2 != 0]
 
     if filter_types == EVEN:
-        return [num for num in numbers if is_even(num)]
+        return [num for num in numbers if num % 2 == 0]
 
     if filter_types == PRIME:
         return [num for num in numbers if is_prime(num)]
 
-
-print(filter_numbers([1, 2, 3], ODD))
-print(filter_numbers([2, 1, 3, 5, 4], EVEN))
-print(filter_numbers([2, 1, 13, 7, 4], PRIME))
