@@ -19,12 +19,14 @@ ODD = "odd"
 EVEN = "even"
 PRIME = "prime"
 
+
 def is_prime(num: int) -> bool:
-    if num > 1:
-        d = 2
-        while d * d <= num and num % d != 0:
-            d += 1
-        return d * d > num
+    if num < 2:
+        return False
+    d = 2
+    while d * d <= num and num % d != 0:
+        d += 1
+    return d * d > num
 
 
 def filter_numbers(numbers: list[int], filter_types) -> list[int]:
