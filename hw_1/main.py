@@ -45,4 +45,7 @@ def filter_numbers(numbers: list[int], filter_types) -> list[int]:
     elif filter_types == EVEN:
         return [num for num in numbers if num % 2 == 0]
     elif filter_types == PRIME:
-        return [num for num in numbers if is_prime(num)]
+        return [num for num in filter(is_prime, numbers)]
+
+
+
