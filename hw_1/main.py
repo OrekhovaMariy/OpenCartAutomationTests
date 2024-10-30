@@ -4,14 +4,14 @@
 """
 
 
-def power_numbers(*num: int) -> list[int]:
+def power_numbers(*numbers: int) -> list[int]:
     """
     функция, которая принимает N целых чисел,
     и возвращает список квадратов этих чисел
     >>> power_numbers(1, 2, 5, 7)
     [1, 4, 25, 49]
     """
-    return [i ** 2 for i in num]
+    return [num ** 2 for num in numbers]
 
 
 # filter types
@@ -23,10 +23,10 @@ PRIME = "prime"
 def is_prime(num: int) -> bool:
     if num < 2:
         return False
-    d = 2
-    while d * d <= num and num % d != 0:
-        d += 1
-    return d * d > num
+    for denominator in range(2, int(num ** 0.5) + 1):
+        if num % denominator == 0:
+            return False
+    return True
 
 
 def filter_numbers(numbers: list[int], filter_types) -> list[int]:
@@ -42,9 +42,7 @@ def filter_numbers(numbers: list[int], filter_types) -> list[int]:
     """
     if filter_types == ODD:
         return [num for num in numbers if num % 2 != 0]
-
-    if filter_types == EVEN:
+    elif filter_types == EVEN:
         return [num for num in numbers if num % 2 == 0]
-
-    if filter_types == PRIME:
+    elif filter_types == PRIME:
         return [num for num in numbers if is_prime(num)]
