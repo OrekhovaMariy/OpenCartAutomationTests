@@ -46,6 +46,7 @@ def filter_numbers(numbers: list[int], filter_types) -> list[int]:
         return [num for num in numbers if num % 2 == 0]
     elif filter_types == PRIME:
         return [num for num in filter(is_prime, numbers)]
-
+    else:
+        return [0]
 
 
