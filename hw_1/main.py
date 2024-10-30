@@ -29,7 +29,7 @@ def is_prime(num: int) -> bool:
     return True
 
 
-def filter_numbers(numbers: list[int], filter_types):
+def filter_numbers(numbers: list[int], filter_types) -> str|list[int]:
     """
     функция, которая на вход принимает список из целых чисел,
     и возвращает только чётные/нечётные/простые числа
