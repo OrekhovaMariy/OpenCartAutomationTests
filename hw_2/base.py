@@ -31,23 +31,17 @@ class Vehicle:
         # проверка, что двигатель запущен
         if self.started == False:
             raise ValueError
-        # проверка, что все аргументы нужного типа и нет деления на 0
-        # подсчет расстояния, на которое можно уехать с тем количеством топлива, которое в транспортном средстве
+        # проверка, что все аргументы нужного типа
         try:
-            distance = int(self.fuel/ self.fuel_consumption * 100)
-            spend_fuel = int(dist * self.fuel_consumption / 100)
-        except TypeError:
-            print("arg must be integer")
-        except ZeroDivisionError:
-            print("fuel_consumption = 0")
-        else:
-            # проверка, что расстояние, на которое нужно проехать, не больше расстояния, на которое можно уехать с тем количеством топлива, что есть в транспортном средстве
-            if dist <= distance:
+            # проверка, что топливо, которое необходимо для преодоления заданного расстояния, не больше количества топлива в транспортном средстве
+            if int(dist * self.fuel_consumption / 100) <= self.fuel:
                 # изменение количества топлива в транспортном средстве
-                self.fuel = self.fuel - spend_fuel
+                self.fuel = self.fuel - int(dist * self.fuel_consumption / 100)
             else:
                 message = f"fuel is not enaught"
                 raise exceptions.NotEnoughFuel(message)
+        except TypeError:
+            print("arg must be integer")
 
 
 
