@@ -6,8 +6,8 @@ from hw_2.engine import Engine
 
 
 class Car(Vehicle):
-
-    def __init__(self, weight: int, started: bool, fuel: int , fuel_consumption: int, engine: Engine) -> None:
+    def __init__(self, weight: int, started: bool, fuel: int,
+            fuel_consumption: int, engine: Engine) -> None:
         Vehicle.__init__(self, weight, started, fuel, fuel_consumption)
         self.engine = engine
 

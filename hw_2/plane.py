@@ -6,8 +6,8 @@ from hw_2.base import Vehicle
 
 
 class Plane(Vehicle):
-
-    def __init__(self, weight: int, started: bool, fuel: int , fuel_consumption: int, cargo:int, max_cargo: int) -> None:
+    def __init__(self, weight: int, started: bool, fuel: int,
+            fuel_consumption: int, cargo:int, max_cargo: int) -> None:
         Vehicle.__init__(self, weight, started, fuel, fuel_consumption)
         self.cargo = cargo
         self.max_cargo = max_cargo
@@ -29,4 +29,3 @@ class Plane(Vehicle):
         result = self.cargo
         self.cargo = 0
         return result
-
