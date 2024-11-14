@@ -7,40 +7,40 @@ from hw_2 import exceptions
 class Vehicle:
 
     def __init__(self, weight: int = 0, started: bool = False, fuel: int = 0, fuel_consumption: int = 0):
-        self.__weight = weight
+        self._weight = weight
         self.started = started
-        self.__fuel = fuel
-        self.__fuel_consumption = fuel_consumption
+        self._fuel = fuel
+        self._fuel_consumption = fuel_consumption
 
 
     @property
     def weight(self):
-        return self.__weight
+        return self._weight
 
 
     @weight.setter
     def weight(self, value):
-        self.__weight = value
+        self._weight = value
 
 
     @property
     def fuel(self):
-        return self.__fuel
+        return self._fuel
 
 
     @fuel.setter
     def fuel(self, value):
-        self.__fuel = value
+        self._fuel = value
 
 
     @property
     def fuel_consumption(self):
-        return self.__fuel_consumption
+        return self._fuel_consumption
 
 
     @fuel_consumption.setter
     def fuel_consumption(self, value):
-        self.__fuel_consumption = value
+        self._fuel_consumption = value
 
 
     # Запуск двигателя транспортного средства
