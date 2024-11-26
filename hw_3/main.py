@@ -1,33 +1,21 @@
 import json
-from hw_3.books_reader import book_reader
-from hw_3.reference_reader import reference_reader
+from hw_3.books_reader import books_reader
 from hw_3.user_reader import user_reader
 
 
-reference = reference_reader()
-list_of_book = book_reader(reference)
-list_of_user = user_reader(reference)
-
-result = []
-user_books = []
+users_books = user_reader()
 
 num = 0
-for i in range(len(list_of_book)):
-    if i >= len(list_of_user):
-        num = i % len(list_of_user)
-        user_books[num].append(list_of_book[i])
+i = 0
+for book in books_reader():
+    if num >= len(users_books):
+        i = num % len(users_books)
+        users_books[i]["books"].append(book)
     else:
-        tmp_list = [list_of_book[i]]
-        user_books.append(tmp_list)
-
-for i in range(len(list_of_user)):
-    tmp_dict = list_of_user[i]
-    if i >= len(user_books):
-        tmp_dict["books"] = []
-    else:
-        tmp_dict["books"] = user_books[i]
-    result.append(tmp_dict)
+        i = num
+        users_books[i]["books"].append(book)
+    num += 1
 
 with open("result.json", "w") as f:
-    s = json.dumps(result, indent=4)
+    s = json.dumps(users_books, indent=4)
     f.write(s)

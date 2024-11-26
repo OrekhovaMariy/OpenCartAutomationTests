@@ -2,20 +2,19 @@ import json
 from hw_3.files import USERS
 
 
-def user_reader(reference: dict) -> list[dict]:
-    list_of_ref = reference["users"]
+def user_reader() -> list[dict]:
     list_of_users = []
 
     with open(USERS, "r") as u:
         users = json.load(u)
 
     for user in users:
-        user_dict = {}
-        for key in user:
-            if key in list_of_ref:
-                user_dict[key] = user[key]
-            else:
-                pass
-        list_of_users.append(user_dict)
+        list_of_users.append({
+        "name": user["name"],
+        "gender": user["gender"],
+        "address": user["address"],
+        "age": user["age"],
+        "books": []
+        })
 
     return list_of_users

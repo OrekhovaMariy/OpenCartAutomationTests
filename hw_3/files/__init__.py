@@ -7,4 +7,3 @@ def get_path(filename: str):
 
 BOOKS = get_path(filename="books.csv")
 USERS = get_path(filename="user.json")
-REFERENCE = get_path(filename="reference.json")
