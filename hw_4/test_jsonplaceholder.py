@@ -4,6 +4,8 @@ import random
 import requests
 import pytest
 
+from hw_4.schemes import schema_json_place_holder
+
 
 dating_url = 'https://jsonplaceholder.typicode.com/posts'
 
@@ -11,14 +13,8 @@ dating_url = 'https://jsonplaceholder.typicode.com/posts'
 def test_get_data(base_url, base_status_code):
     response = requests.get(dating_url)
     assert response.status_code == base_status_code
-    schema = {
-        "id": {"type": "number"},
-        "title": {"type": "string"},
-        "body": {"type": "string"},
-        "userId": {"type": "number"}
-    }
     v = cerberus.Validator()
-    assert v.validate(response.json()[0], schema)
+    assert v.validate(response.json()[0], schema_json_place_holder)
 
 
 @pytest.mark.parametrize('id_note, title, body, user_id', [(1, 'foo', 'bar', 1)])
@@ -46,7 +42,6 @@ def test_create(base_url, base_status_code, title, body, user_id):
                             'body': body,
                             'userId': user_id,
                             })
-
     response = requests.request("POST", dating_url, headers=headers, data=json_data)
 
     assert response.status_code == 201
