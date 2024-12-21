@@ -1,6 +1,6 @@
 import json
 
-from hw_4.files import DOGS
+from hw_4.dogs.path_dependence import DOGS
 
 
 def dogs_reader()->dict:
