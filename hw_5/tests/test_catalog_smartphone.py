@@ -1,38 +1,39 @@
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
 
-from hw_5.pages.catalog_smartphone_data import CatalogSmartphone
-from hw_5.tests.conftest import browser
+from pages.base_test_class import BaseTest
+from tests.conftest import browser
+from pages.urls_of_pages import (CATALOG_SMARTPHONE_URL, CATALOG_SMARTPHONE_LINK_TEXT,
+                                 CATALOG_SMARTPHONE_LIST_LINK_TEXT)
 
 
 def test_visibility_of_catalog(browser):
-    browser.get(browser.url + CatalogSmartphone.CATALOG_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.visibility_of_element_located(CatalogSmartphone.PRODUCT_CATALOG))
-    WebDriverWait(browser, 3).until(EC.visibility_of_element_located(CatalogSmartphone.PRODUCT_LIST))
+    BaseTest(CATALOG_SMARTPHONE_URL).wait_for_element(browser, EC.visibility_of_element_located((By.ID,
+                                                      "product-category")),3)
+    BaseTest(CATALOG_SMARTPHONE_URL).wait_for_element(browser, EC.visibility_of_element_located((By.ID,
+                                                      "product-list")), 3)
 
 
 def test_visibility_of_submenu(browser):
-    browser.get(browser.url + CatalogSmartphone.CATALOG_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.visibility_of_element_located(CatalogSmartphone.SUB_MENU_LINK))
+    BaseTest(CATALOG_SMARTPHONE_URL).wait_for_element(browser, EC.visibility_of_element_located((By.LINK_TEXT,
+                                                      "Phones & PDAs")), 3)
 
 
 def test_check_of_submenu_link(browser):
-    browser.get(browser.url + CatalogSmartphone.CATALOG_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element_attribute(CatalogSmartphone.SUB_MENU_LINK,
-                                                                               "href", CatalogSmartphone.LINK_TEXT))
+    BaseTest(CATALOG_SMARTPHONE_URL).wait_for_element(browser, EC.text_to_be_present_in_element_attribute(
+        (By.LINK_TEXT, "Phones & PDAs"),"href", CATALOG_SMARTPHONE_LINK_TEXT), 3)
 
 
 def test_list_button(browser):
-    browser.get(browser.url + CatalogSmartphone.CATALOG_SMARTPHONE_URL)
-    btn = WebDriverWait(browser, 3).until(EC.element_to_be_clickable(CatalogSmartphone.LIST_BUTTON))
+    btn = BaseTest(CATALOG_SMARTPHONE_URL).wait_for_element(browser, EC.element_to_be_clickable((By.CSS_SELECTOR,
+                                                            "#button-list")), 3)
     btn.click()
-    assert CatalogSmartphone.ACTIVE_LIST_BUTTON == btn.get_attribute("class")
+    assert "btn btn-light active" == btn.get_attribute("class")
 
 
 def test_list_group(browser):
-    browser.get(browser.url + CatalogSmartphone.CATALOG_SMARTPHONE_URL)
-
-    list_of_elem = WebDriverWait(browser, 3).until(EC.presence_of_all_elements_located(CatalogSmartphone.LIST_GROUP))
-    assert len(CatalogSmartphone.LIST_LINK_TEXT) == len(list_of_elem)
+    list_of_elem = BaseTest(CATALOG_SMARTPHONE_URL).wait_for_element(browser, EC.presence_of_all_elements_located(
+                                                                    (By.XPATH, "//*[@id='column-left']/div[1]/a")), 3)
+    assert len(CATALOG_SMARTPHONE_LIST_LINK_TEXT) == len(list_of_elem)
     for element in list_of_elem:
-        assert element.get_attribute("href") in CatalogSmartphone.LIST_LINK_TEXT
+        assert element.get_attribute("href") in CATALOG_SMARTPHONE_LIST_LINK_TEXT

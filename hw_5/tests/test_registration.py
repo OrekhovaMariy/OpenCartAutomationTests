@@ -1,35 +1,32 @@
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
 
-from hw_5.pages.registration_data import RegistrationSheet
-from hw_5.tests.conftest import browser
+from pages.base_test_class import BaseTest
+from tests.conftest import browser
+from pages.urls_of_pages import REGISTRATION_URL, REGISTRATION_LINK_TEXT
 
 
 def test_check_title_of_registration_sheet(browser):
-    browser.get(browser.url + RegistrationSheet.REGISTRATION_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element(RegistrationSheet.TITLE_OF_REGISTRATION_SHEET,
-                                                                               RegistrationSheet.TITLE_OF_REGISTRATION_SHEET_TEXT))
+    BaseTest(REGISTRATION_URL).wait_for_element(browser, EC.text_to_be_present_in_element(
+        (By.XPATH, "//*[@id='content']/h1"), "Register Account"), 3)
 
 
 def test_visibility_of_label_firstname_input(browser):
-    browser.get(browser.url + RegistrationSheet.REGISTRATION_URL)
-    WebDriverWait(browser, 3).until(EC.visibility_of_element_located(RegistrationSheet.LABEL_FIRSTNAME_INPUT))
+    BaseTest(REGISTRATION_URL).wait_for_element(browser, EC.visibility_of_element_located((By.CSS_SELECTOR,
+                                                 "label[for=input-firstname]")),3 )
 
 
 def test_button_clickable(browser):
-    browser.get(browser.url + RegistrationSheet.REGISTRATION_URL)
-    WebDriverWait(browser, 3).until(EC.element_to_be_clickable(RegistrationSheet.SUBMIT_BUTTON))
+    BaseTest(REGISTRATION_URL).wait_for_element(browser, EC.element_to_be_clickable((By.CSS_SELECTOR,
+                                                                                     "button[type='submit']")), 3)
 
 
 def test_visibility_of_firstname_input(browser):
-    browser.get(browser.url + RegistrationSheet.REGISTRATION_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element_attribute(RegistrationSheet.FIRSTNAME_INPUT,
-                                                                               "placeholder",
-                                                                               RegistrationSheet.FIRSTNAME_INPUT_TEXT))
+    BaseTest(REGISTRATION_URL).wait_for_element(browser, EC.text_to_be_present_in_element_attribute(
+        (By.CSS_SELECTOR, "input[name=firstname]"),"placeholder", "First Name"), 3)
 
 
 def test_link_of_login_page(browser):
-    browser.get(browser.url + RegistrationSheet.REGISTRATION_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element_attribute(RegistrationSheet.LOGIN_PAGE_LINK,
-                                                                               "href", RegistrationSheet.LINK_TEXT))
+    BaseTest(REGISTRATION_URL).wait_for_element(browser, EC.text_to_be_present_in_element_attribute(
+        (By.XPATH, "//*[text()='login page']"),"href", REGISTRATION_LINK_TEXT))
 

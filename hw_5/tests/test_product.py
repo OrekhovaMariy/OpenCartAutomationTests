@@ -1,33 +1,31 @@
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
 
-from hw_5.pages.product_data import ProductSheet
-from hw_5.tests.conftest import browser
+from pages.base_test_class import BaseTest
+from tests.conftest import browser
+from pages.urls_of_pages import PRODUCT_SMARTPHONE_URL, PRODUCT_SMARTPHONE_LINK_TEXT
 
 
 def test_clickable_btn_cart(browser):
-    browser.get(browser.url + ProductSheet.PRODUCT_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.element_to_be_clickable(ProductSheet.BUTTON_CART))
+    BaseTest(PRODUCT_SMARTPHONE_URL).wait_for_element(browser, EC.element_to_be_clickable((By.XPATH,
+                                                      "//*[@id='button-cart']")), 3)
 
 
 def test_check_title_of_product(browser):
-    browser.get(browser.url + ProductSheet.PRODUCT_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element(ProductSheet.TITLE_OF_PRODUCT,
-                                                                               ProductSheet.TITLE_OF_PRODUCT_TEXT))
+    BaseTest(PRODUCT_SMARTPHONE_URL).wait_for_element(browser, EC.text_to_be_present_in_element(
+        (By.XPATH, "//*[@id='content']/div[1]/div[2]/h1"), "HTC Touch HD"), 3)
 
 
 def test_check_of_submenu_link(browser):
-    browser.get(browser.url + ProductSheet.PRODUCT_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element_attribute(ProductSheet.SUB_MENU_LINK,
-                                                                               "href", ProductSheet.LINK_TEXT))
+    BaseTest(PRODUCT_SMARTPHONE_URL).wait_for_element(browser, EC.text_to_be_present_in_element_attribute(
+        (By.LINK_TEXT, "HTC Touch HD"),"href", PRODUCT_SMARTPHONE_LINK_TEXT), 3)
 
 
 def test_description(browser):
-    browser.get(browser.url + ProductSheet.PRODUCT_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.text_to_be_present_in_element(ProductSheet.DESCRIPTION,
-                                                                     ProductSheet.DESCRIPTION_TEXT))
+    BaseTest(PRODUCT_SMARTPHONE_URL).wait_for_element(browser, EC.text_to_be_present_in_element(
+        (By.XPATH, "//*[@class='nav-link active']"), "Description"), 3)
 
 
 def test_add_wish_btn(browser):
-    browser.get(browser.url + ProductSheet.PRODUCT_SMARTPHONE_URL)
-    WebDriverWait(browser, 3).until(EC.element_to_be_clickable(ProductSheet.SUB_MENU_LINK))
+    BaseTest(PRODUCT_SMARTPHONE_URL).wait_for_element(browser, EC.element_to_be_clickable((By.LINK_TEXT,
+                                                                                           "HTC Touch HD")), 3)
