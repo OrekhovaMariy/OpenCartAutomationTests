@@ -28,9 +28,12 @@ def browser(request):
 
     driver.maximize_window()
 
-    request.addfinalizer(driver.quit)
-
+    # request.addfinalizer(driver.quit)
+    #
     driver.get(url)
     driver.url = url
+    #
+    # return driver
 
-    return driver
+    yield driver
+    driver.quit()

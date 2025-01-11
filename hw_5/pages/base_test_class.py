@@ -1,5 +1,5 @@
 from selenium.webdriver.support.wait import WebDriverWait
-from tests.conftest import browser
+from hw_5.tests.conftest import browser
 
 
 class BaseTest:
