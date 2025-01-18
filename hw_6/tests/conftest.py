@@ -9,7 +9,7 @@ from selenium.webdriver.edge.service import Service as EdgeService
 
 def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
-    parser.addoption("--url", "-U", action="store", default="http://localhost/")
+    parser.addoption("--url", "-U", action="store", default="http://localhost")
 
 
 @pytest.fixture()

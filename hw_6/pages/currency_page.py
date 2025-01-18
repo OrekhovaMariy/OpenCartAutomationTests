@@ -1,4 +1,3 @@
-from selenium.webdriver.common.by import By
 from hw_6.pages.base_page import BasePage
 
 

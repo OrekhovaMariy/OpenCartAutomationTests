@@ -1,17 +1,19 @@
 from hw_6.pages.base_page import BasePage
-from hw_6.pages.urls_of_pages import ADMIN_URL
 
 
 class AdminPage(BasePage):
-
-    def __init__(self, browser, product_name, model, seo):
+    ADMIN_URL = "/administration"
+    ADMIN_PAGE_URL = "/administration/index.php?route=common/dashboard&user_token="
+    ADMIN_LINK_TEXT = "https://www.opencart.com"
+    ADMIN_IMG_CRS = "http://localhost/administration/view/image/logo.png"
+    PRODUCT_NAME = "Smartphone"
+    MODEL = "u-1125"
+    SEO = "smartphone_u_1125"
+    def __init__(self, browser):
         super().__init__(browser)
-        self.product_name = product_name
-        self.model = model
-        self.seo = seo
+        self.browser.get(self.browser.url + self.ADMIN_URL)
 
     def logining_in_admin(self, username_input, password_input, username, password, submit_btn):
-        self.browser.get(self.browser.url + ADMIN_URL)
         self.input_value(username_input, username)
         self.input_value(password_input, password)
         self.click(submit_btn)
@@ -33,6 +35,6 @@ class AdminPage(BasePage):
     def select_product_for_delete(self, menu_catalog_locator, menu_product_locator, product_name_locator, filter_btn,
                                   check_box_locator):
         self.open_admin_product_page(menu_catalog_locator, menu_product_locator)
-        self.input_value(product_name_locator, self.product_name)
+        self.input_value(product_name_locator, self.PRODUCT_NAME)
         self.click(filter_btn)
         self.click(check_box_locator)
