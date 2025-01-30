@@ -1,0 +1,12 @@
+INFO ===> Test test_visibility_of_label_firstname_input started at 2025-01-30 15:37:55.547476
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO Check if ('css selector', 'label[for=input-firstname]') is present
+INFO ===> Test test_visibility_of_label_firstname_input finished at 2025-01-30 15:37:58.154950
+INFO ===> Test test_visibility_of_label_firstname_input started at 2025-01-30 15:49:43.519526
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO Check if ('css selector', 'label[for=input-firstname]') is present
+INFO ===> Test test_visibility_of_label_firstname_input finished at 2025-01-30 15:49:46.448956
+INFO ===> Test test_visibility_of_label_firstname_input started at 2025-01-30 16:06:01.811551
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO Check if ('css selector', 'label[for=input-firstname]') is present
+INFO ===> Test test_visibility_of_label_firstname_input finished at 2025-01-30 16:06:04.367760

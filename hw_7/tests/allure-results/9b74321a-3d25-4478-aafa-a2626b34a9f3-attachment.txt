@@ -1,0 +1,6 @@
+[32mINFO    [0m test_check_title_of_product:conftest.py:42 ===> Test test_check_title_of_product started at 2025-01-30 15:49:29.911821
+[32mINFO    [0m test_check_title_of_product:base_page.py:17 ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+[32mINFO    [0m test_check_title_of_product:base_page.py:70 ProductPage: Check text to be present in element:
+-locator - ('xpath', "//*[@id='content']/div[1]/div[2]/h1")
+-attribute value - HTC Touch HD
+[32mINFO    [0m test_check_title_of_product:conftest.py:61 ===> Test test_check_title_of_product finished at 2025-01-30 15:49:32.648094

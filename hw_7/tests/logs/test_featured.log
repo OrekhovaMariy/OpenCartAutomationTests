@@ -1,0 +1,12 @@
+INFO ===> Test test_featured started at 2025-01-30 15:37:29.215057
+INFO MainPage: Opening url: http://localhost
+INFO Check if ('xpath', "//h3[text()='Fetured']") is present
+INFO ===> Test test_featured finished at 2025-01-30 15:37:35.329693
+INFO ===> Test test_featured started at 2025-01-30 15:49:17.859790
+INFO MainPage: Opening url: http://localhost
+INFO Check if ('xpath', "//h3[text()='Fetured']") is present
+INFO ===> Test test_featured finished at 2025-01-30 15:49:23.869021
+INFO ===> Test test_featured started at 2025-01-30 16:05:36.497430
+INFO MainPage: Opening url: http://localhost
+INFO Check if ('xpath', "//h3[text()='Fetured']") is present
+INFO ===> Test test_featured finished at 2025-01-30 16:05:42.464058

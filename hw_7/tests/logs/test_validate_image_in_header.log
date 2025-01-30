@@ -1,0 +1,15 @@
+INFO ===> Test test_validate_image_in_header started at 2025-01-30 15:36:34.998515
+INFO AdminPage: Opening url: http://localhost/administration
+INFO AdminPage: Get element: ('tag name', 'img')
+INFO AdminPage: Get element: ('tag name', 'img')
+INFO ===> Test test_validate_image_in_header finished at 2025-01-30 15:36:37.524315
+INFO ===> Test test_validate_image_in_header started at 2025-01-30 15:48:04.590000
+INFO AdminPage: Opening url: http://localhost/administration
+INFO AdminPage: Get element: ('tag name', 'img')
+INFO AdminPage: Get element: ('tag name', 'img')
+INFO ===> Test test_validate_image_in_header finished at 2025-01-30 15:48:07.090740
+INFO ===> Test test_validate_image_in_header started at 2025-01-30 16:04:26.423175
+INFO AdminPage: Opening url: http://localhost/administration
+INFO AdminPage: Get element: ('tag name', 'img')
+INFO AdminPage: Get element: ('tag name', 'img')
+INFO ===> Test test_validate_image_in_header finished at 2025-01-30 16:04:29.053763

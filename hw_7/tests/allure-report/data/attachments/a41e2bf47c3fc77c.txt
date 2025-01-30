@@ -1,0 +1,4 @@
+[32mINFO    [0m test_list_group:conftest.py:42 ===> Test test_list_group started at 2025-01-30 16:04:43.696336
+[32mINFO    [0m test_list_group:base_page.py:17 CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
+[32mINFO    [0m test_list_group:base_page.py:25 CatalogSmartphonePage: Get elements: ('xpath', "//*[@id='column-left']/div[1]/a")
+[32mINFO    [0m test_list_group:conftest.py:61 ===> Test test_list_group finished at 2025-01-30 16:04:46.699910

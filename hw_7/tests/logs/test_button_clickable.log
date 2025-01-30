@@ -1,0 +1,36 @@
+INFO ===> Test test_button_clickable started at 2025-01-30 15:36:26.576207
+INFO AdminPage: Opening url: http://localhost/administration
+INFO AdminPage: Check element to be clickable: ('xpath', "//*[@id='content'] //*[text()='Dashboard']")
+INFO ===> Test test_button_clickable finished at 2025-01-30 15:36:32.328633
+INFO ===> Test test_button_clickable started at 2025-01-30 15:37:58.158597
+INFO ===> Test test_button_clickable started at 2025-01-30 15:37:58.158597
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO ===> Test test_button_clickable finished at 2025-01-30 15:38:00.793711
+INFO ===> Test test_button_clickable finished at 2025-01-30 15:38:00.793711
+INFO ===> Test test_button_clickable started at 2025-01-30 15:47:59.671337
+INFO AdminPage: Opening url: http://localhost/administration
+INFO AdminPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO ===> Test test_button_clickable finished at 2025-01-30 15:48:01.920986
+INFO ===> Test test_button_clickable started at 2025-01-30 15:49:46.452935
+INFO ===> Test test_button_clickable started at 2025-01-30 15:49:46.452935
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO ===> Test test_button_clickable finished at 2025-01-30 15:49:49.185850
+INFO ===> Test test_button_clickable finished at 2025-01-30 15:49:49.185850
+INFO ===> Test test_button_clickable started at 2025-01-30 16:04:21.509163
+INFO AdminPage: Opening url: http://localhost/administration
+INFO AdminPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO ===> Test test_button_clickable finished at 2025-01-30 16:04:23.816875
+INFO ===> Test test_button_clickable started at 2025-01-30 16:06:04.371619
+INFO ===> Test test_button_clickable started at 2025-01-30 16:06:04.371619
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+INFO RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+INFO ===> Test test_button_clickable finished at 2025-01-30 16:06:07.240237
+INFO ===> Test test_button_clickable finished at 2025-01-30 16:06:07.240237

@@ -1,0 +1,13 @@
+INFO ===> Test test_visibility_of_username started at 2025-01-30 15:36:21.644772
+INFO AdminPage: Opening url: http://localhost/administration
+INFO Check if ('css selector', '#input-username') is present
+INFO ===> Test test_visibility_of_username finished at 2025-01-30 15:36:24.256941
+INFO ===> Test test_visibility_of_username started at 2025-01-30 15:47:54.878438
+INFO AdminPage: Opening url: http://localhost/administration
+INFO Check if ('css selector', '#input-username') is present
+INFO ===> Test test_visibility_of_username finished at 2025-01-30 15:47:57.280579
+INFO ===> Test test_visibility_of_username started at 2025-01-30 16:04:16.660835
+INFO AdminPage: Opening url: http://localhost/administration
+INFO Check if ('css selector', '#input-username') is present
+INFO ===> Test test_visibility_of_username finished at 2025-01-30 16:04:19.160123
+INFO ===> Test test_visibility_of_username started at 2025-01-30 23:37:19.704696

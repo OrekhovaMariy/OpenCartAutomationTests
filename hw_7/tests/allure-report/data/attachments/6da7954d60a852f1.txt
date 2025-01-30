@@ -1,0 +1,4 @@
+[32mINFO    [0m test_link_of_login_page:conftest.py:42 ===> Test test_link_of_login_page started at 2025-01-30 16:06:10.105158
+[32mINFO    [0m test_link_of_login_page:base_page.py:17 RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+[32mINFO    [0m test_link_of_login_page:base_page.py:21 RegistrationPage: Get element: ('link text', 'login page')
+[32mINFO    [0m test_link_of_login_page:conftest.py:61 ===> Test test_link_of_login_page finished at 2025-01-30 16:06:12.843534

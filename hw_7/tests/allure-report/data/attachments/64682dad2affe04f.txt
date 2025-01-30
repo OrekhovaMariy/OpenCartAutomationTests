@@ -1,0 +1,4 @@
+[32mINFO    [0m test_button_clickable:conftest.py:42 ===> Test test_button_clickable started at 2025-01-30 15:37:58.158597
+[32mINFO    [0m test_button_clickable:base_page.py:17 RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+[32mINFO    [0m test_button_clickable:base_page.py:58 RegistrationPage: Check element to be clickable: ('css selector', "button[type='submit']")
+[32mINFO    [0m test_button_clickable:conftest.py:61 ===> Test test_button_clickable finished at 2025-01-30 15:38:00.793711

@@ -1,0 +1,4 @@
+[32mINFO    [0m test_button_clickable:conftest.py:42 ===> Test test_button_clickable started at 2025-01-30 15:47:59.671337
+[32mINFO    [0m test_button_clickable:base_page.py:17 AdminPage: Opening url: http://localhost/administration
+[32mINFO    [0m test_button_clickable:base_page.py:58 AdminPage: Check element to be clickable: ('css selector', "button[type='submit']")
+[32mINFO    [0m test_button_clickable:conftest.py:61 ===> Test test_button_clickable finished at 2025-01-30 15:48:01.920986

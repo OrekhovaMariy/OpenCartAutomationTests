@@ -1,0 +1,6 @@
+[32mINFO    [0m test_check_title_of_registration_sheet:conftest.py:42 ===> Test test_check_title_of_registration_sheet started at 2025-01-30 15:49:40.915809
+[32mINFO    [0m test_check_title_of_registration_sheet:base_page.py:17 RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
+[32mINFO    [0m test_check_title_of_registration_sheet:base_page.py:70 RegistrationPage: Check text to be present in element:
+-locator - ('xpath', "//div[@id='content']/h1")
+-attribute value - Register Account
+[32mINFO    [0m test_check_title_of_registration_sheet:conftest.py:61 ===> Test test_check_title_of_registration_sheet finished at 2025-01-30 15:49:43.515715

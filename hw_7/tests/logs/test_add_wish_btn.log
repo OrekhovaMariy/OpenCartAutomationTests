@@ -1,0 +1,12 @@
+INFO ===> Test test_add_wish_btn started at 2025-01-30 15:37:50.212486
+INFO ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+INFO Check if ('css selector', "[title='Add to Wish List']") is present
+INFO ===> Test test_add_wish_btn finished at 2025-01-30 15:37:52.857098
+INFO ===> Test test_add_wish_btn started at 2025-01-30 15:49:38.302356
+INFO ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+INFO Check if ('css selector', "[title='Add to Wish List']") is present
+INFO ===> Test test_add_wish_btn finished at 2025-01-30 15:49:40.911760
+INFO ===> Test test_add_wish_btn started at 2025-01-30 16:05:56.383384
+INFO ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+INFO Check if ('css selector', "[title='Add to Wish List']") is present
+INFO ===> Test test_add_wish_btn finished at 2025-01-30 16:05:59.272797

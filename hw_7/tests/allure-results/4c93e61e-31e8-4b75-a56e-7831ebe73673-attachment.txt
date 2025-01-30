@@ -1,0 +1,4 @@
+[32mINFO    [0m test_my_account:conftest.py:42 ===> Test test_my_account started at 2025-01-30 15:37:35.333447
+[32mINFO    [0m test_my_account:base_page.py:17 MainPage: Opening url: http://localhost
+[32mINFO    [0m test_my_account:base_page.py:58 MainPage: Check element to be clickable: ('link text', 'My Account')
+[32mINFO    [0m test_my_account:conftest.py:61 ===> Test test_my_account finished at 2025-01-30 15:37:38.169876

@@ -1,0 +1,4 @@
+[32mINFO    [0m test_visibility_of_password:conftest.py:42 ===> Test test_visibility_of_password started at 2025-01-30 15:36:24.262289
+[32mINFO    [0m test_visibility_of_password:base_page.py:17 AdminPage: Opening url: http://localhost/administration
+[32mINFO    [0m test_visibility_of_password:base_page.py:84 Check if ('name', 'password') is present
+[32mINFO    [0m test_visibility_of_password:conftest.py:61 ===> Test test_visibility_of_password finished at 2025-01-30 15:36:26.572741

@@ -1,0 +1,12 @@
+INFO ===> Test test_visibility_of_submenu started at 2025-01-30 15:36:40.397093
+INFO CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
+INFO Check if ('id', 'product-list') is present
+INFO ===> Test test_visibility_of_submenu finished at 2025-01-30 15:36:43.324406
+INFO ===> Test test_visibility_of_submenu started at 2025-01-30 15:48:13.388285
+INFO CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
+INFO Check if ('id', 'product-list') is present
+INFO ===> Test test_visibility_of_submenu finished at 2025-01-30 15:48:17.269129
+INFO ===> Test test_visibility_of_submenu started at 2025-01-30 16:04:34.932593
+INFO CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
+INFO Check if ('id', 'product-list') is present
+INFO ===> Test test_visibility_of_submenu finished at 2025-01-30 16:04:38.124128

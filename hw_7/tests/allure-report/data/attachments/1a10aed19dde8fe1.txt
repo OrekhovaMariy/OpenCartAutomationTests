@@ -1,0 +1,5 @@
+[32mINFO    [0m test_validate_image_in_header:conftest.py:42 ===> Test test_validate_image_in_header started at 2025-01-30 15:36:34.998515
+[32mINFO    [0m test_validate_image_in_header:base_page.py:17 AdminPage: Opening url: http://localhost/administration
+[32mINFO    [0m test_validate_image_in_header:base_page.py:21 AdminPage: Get element: ('tag name', 'img')
+[32mINFO    [0m test_validate_image_in_header:base_page.py:21 AdminPage: Get element: ('tag name', 'img')
+[32mINFO    [0m test_validate_image_in_header:conftest.py:61 ===> Test test_validate_image_in_header finished at 2025-01-30 15:36:37.524315

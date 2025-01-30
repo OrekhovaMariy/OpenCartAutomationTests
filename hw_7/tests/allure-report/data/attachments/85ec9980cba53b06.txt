@@ -1,0 +1,4 @@
+[32mINFO    [0m test_visibility_of_menu:conftest.py:42 ===> Test test_visibility_of_menu started at 2025-01-30 15:49:09.779751
+[32mINFO    [0m test_visibility_of_menu:base_page.py:17 MainPage: Opening url: http://localhost
+[32mINFO    [0m test_visibility_of_menu:base_page.py:84 Check if ('css selector', '#menu') is present
+[32mINFO    [0m test_visibility_of_menu:conftest.py:61 ===> Test test_visibility_of_menu finished at 2025-01-30 15:49:12.475761

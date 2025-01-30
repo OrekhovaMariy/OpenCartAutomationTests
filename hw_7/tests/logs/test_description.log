@@ -1,0 +1,18 @@
+INFO ===> Test test_description started at 2025-01-30 15:37:47.509470
+INFO ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+INFO ProductPage: Check text to be present in element:
+-locator - ('xpath', "//a[@class='nav-link active']")
+-attribute value - Description
+INFO ===> Test test_description finished at 2025-01-30 15:37:50.208172
+INFO ===> Test test_description started at 2025-01-30 15:49:35.464252
+INFO ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+INFO ProductPage: Check text to be present in element:
+-locator - ('xpath', "//a[@class='nav-link active']")
+-attribute value - Description
+INFO ===> Test test_description finished at 2025-01-30 15:49:38.298794
+INFO ===> Test test_description started at 2025-01-30 16:05:53.611103
+INFO ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
+INFO ProductPage: Check text to be present in element:
+-locator - ('xpath', "//a[@class='nav-link active']")
+-attribute value - Description
+INFO ===> Test test_description finished at 2025-01-30 16:05:56.379285

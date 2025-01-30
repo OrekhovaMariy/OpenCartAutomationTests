@@ -1,0 +1,4 @@
+[32mINFO    [0m test_list_button:conftest.py:42 ===> Test test_list_button started at 2025-01-30 16:04:40.952252
+[32mINFO    [0m test_list_button:base_page.py:17 CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
+[32mINFO    [0m test_list_button:base_page.py:21 CatalogSmartphonePage: Get element: ('css selector', '#button-list')
+[32mINFO    [0m test_list_button:conftest.py:61 ===> Test test_list_button finished at 2025-01-30 16:04:43.692531
