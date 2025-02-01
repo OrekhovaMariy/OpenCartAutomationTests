@@ -1,4 +1,0 @@
-[32mINFO    [0m test_visibility_of_username:conftest.py:42 ===> Test test_visibility_of_username started at 2025-01-30 15:47:54.878438
-[32mINFO    [0m test_visibility_of_username:base_page.py:17 AdminPage: Opening url: http://localhost/administration
-[32mINFO    [0m test_visibility_of_username:base_page.py:84 Check if ('css selector', '#input-username') is present
-[32mINFO    [0m test_visibility_of_username:conftest.py:61 ===> Test test_visibility_of_username finished at 2025-01-30 15:47:57.280579

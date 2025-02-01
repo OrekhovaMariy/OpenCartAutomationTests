@@ -1,6 +1,0 @@
-[32mINFO    [0m test_description:conftest.py:42 ===> Test test_description started at 2025-01-30 15:49:35.464252
-[32mINFO    [0m test_description:base_page.py:17 ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
-[32mINFO    [0m test_description:base_page.py:70 ProductPage: Check text to be present in element:
--locator - ('xpath', "//a[@class='nav-link active']")
--attribute value - Description
-[32mINFO    [0m test_description:conftest.py:61 ===> Test test_description finished at 2025-01-30 15:49:38.298794

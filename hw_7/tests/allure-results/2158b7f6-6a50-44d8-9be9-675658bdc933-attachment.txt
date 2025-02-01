@@ -1,4 +1,0 @@
-[32mINFO    [0m test_check_of_submenu_link:conftest.py:42 ===> Test test_check_of_submenu_link started at 2025-01-30 16:04:38.127999
-[32mINFO    [0m test_check_of_submenu_link:base_page.py:17 CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
-[32mINFO    [0m test_check_of_submenu_link:base_page.py:21 CatalogSmartphonePage: Get element: ('link text', 'Phones & PDAs')
-[32mINFO    [0m test_check_of_submenu_link:conftest.py:61 ===> Test test_check_of_submenu_link finished at 2025-01-30 16:04:40.946987

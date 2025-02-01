@@ -30,7 +30,7 @@ def test_button_clickable(browser):
 def test_visibility_of_firstname_input(browser):
     page = RegistrationPage(browser)
     page.open(RegistrationPage.REGISTRATION_URL)
-    page.compare_result(plan="First Name",
+    assert page.compare_result(plan="First Name",
                         result=page.get_element(REGISTRATION_FIRST_NAME_INPUT).get_attribute("placeholder"))
 
 
@@ -38,5 +38,5 @@ def test_visibility_of_firstname_input(browser):
 def test_link_of_login_page(browser):
     page = RegistrationPage(browser)
     page.open(RegistrationPage.REGISTRATION_URL)
-    page.compare_result(plan=RegistrationPage.REGISTRATION_LINK_TEXT,
+    assert page.compare_result(plan=RegistrationPage.REGISTRATION_LINK_TEXT,
                         result=page.get_element(REGISTRATION_LINK_OF_LOGIN_PAGE).get_attribute("href"))

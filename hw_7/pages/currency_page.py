@@ -4,7 +4,7 @@ from hw_7.pages.base_page import BasePage
 
 
 class CurrencyPage(BasePage):
-    @allure.step("открытие")
+    @allure.step("открытие страницы для смены валюты")
     def open(self, path=""):
         self._open(self.browser.url + path)
 

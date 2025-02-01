@@ -1,4 +1,0 @@
-[32mINFO    [0m test_clickable_btn_cart:conftest.py:42 ===> Test test_clickable_btn_cart started at 2025-01-30 15:49:27.192880
-[32mINFO    [0m test_clickable_btn_cart:base_page.py:17 ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
-[32mINFO    [0m test_clickable_btn_cart:base_page.py:58 ProductPage: Check element to be clickable: ('xpath', "//button[@id='button-cart']")
-[32mINFO    [0m test_clickable_btn_cart:conftest.py:61 ===> Test test_clickable_btn_cart finished at 2025-01-30 15:49:29.908267

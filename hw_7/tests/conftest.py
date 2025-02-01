@@ -16,8 +16,7 @@ def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
     parser.addoption("--executor", "-U", action="store", default="127.0.0.1")
     parser.addoption("--log_level", action="store", default="INFO")
-    parser.addoption("--vnc", action="store_true")
-    parser.addoption("--bv")
+    parser.addoption("--url", action="store", default="http://172.28.60.97")
 
 
 log_map = {
@@ -29,12 +28,9 @@ log_map = {
 @pytest.fixture
 def browser(request):
     browser = request.config.getoption("--browser")
-    vnc = request.config.getoption("--vnc")
     executor = request.config.getoption("--executor")
     log_level = request.config.getoption("--log_level")
-    version = request.config.getoption("--bv")
-
-    executor_url = f"http://{executor}:4444/wd/hub"
+    url = request.config.getoption("--url")
 
     os.makedirs("logs", exist_ok=True)
 
@@ -51,24 +47,21 @@ def browser(request):
     elif browser == "firefox":
         options = FFOptions()
     else:
-        raise ValueError("Browser name must be either 'chrome', 'firefox' or 'edge'")
+        raise ValueError("Browser name must be either 'chrome' or 'firefox'")
 
     caps = {
         "browserName": browser,
-        "browserVersion": version,
-        "selenoid:options": {
-            "enableVNC": vnc,
-            "name": os.getenv("BUILD_NUMBER", str(random.randint(9000, 10000))),
-            "enableLog": log_level
-        },
-        "acceptInsecureCerts": True
+        # "selenoid:options": {
+        #     "enableLog": log_level
+        # },
+        # "acceptInsecureCerts": True
     }
 
     for k, v in caps.items():
         options.set_capability(k, v)
 
     driver = webdriver.Remote(
-        command_executor=executor_url,
+        command_executor=f"http://{executor}:4444/wd/hub",
         options=options
     )
 
@@ -84,8 +77,8 @@ def browser(request):
 
     request.addfinalizer(fin)
 
-    driver.get(executor)
-    driver.url = executor
+    driver.get(url)
+    driver.url = url
 
     return driver
 

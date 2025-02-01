@@ -4,7 +4,7 @@ from hw_7.pages.base_page import BasePage
 
 
 class CatalogSmartphonePage(BasePage):
-    BASE_LINK = "http://localhost"
+    BASE_LINK = "http://172.28.60.97"
     CATALOG_SMARTPHONE_URL = "/en-gb/catalog/smartphone"
     CATALOG_SMARTPHONE_LINK_TEXT = "/en-gb/catalog/smartphone"
     CATALOG_SMARTPHONE_LIST_LINK_TEXT = [f"{BASE_LINK}/en-gb/catalog/desktops",
@@ -16,6 +16,6 @@ class CatalogSmartphonePage(BasePage):
                                          f"{BASE_LINK}/en-gb/catalog/cameras",
                                          f"{BASE_LINK}/en-gb/catalog/mp3-players"]
 
-    @allure.step("открытие")
+    @allure.step("открытие страницы каталога")
     def open(self, path=""):
         self._open(self.browser.url + path)

@@ -39,7 +39,6 @@ ADMIN_SEO_KEYWORD = (By.XPATH, "//input[@placeholder='Keyword']")
 
 # alerts
 SUCCESS_ALERT = (By.CSS_SELECTOR, ".alert-success")
-# DANGEROUS_ALERT = (By.XPATH, "//*[@id='alert']/dirv")
 REGISTRATION_DANGEROUS_ALERT = (By.XPATH, "//dirv[@class='alert alert-danger alert-dismissible']")
 
 # catalog-smartphone

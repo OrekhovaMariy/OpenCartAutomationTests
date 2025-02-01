@@ -1,4 +1,0 @@
-[32mINFO    [0m test_add_wish_btn:conftest.py:42 ===> Test test_add_wish_btn started at 2025-01-30 16:05:56.383384
-[32mINFO    [0m test_add_wish_btn:base_page.py:17 ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
-[32mINFO    [0m test_add_wish_btn:base_page.py:84 Check if ('css selector', "[title='Add to Wish List']") is present
-[32mINFO    [0m test_add_wish_btn:conftest.py:61 ===> Test test_add_wish_btn finished at 2025-01-30 16:05:59.272797

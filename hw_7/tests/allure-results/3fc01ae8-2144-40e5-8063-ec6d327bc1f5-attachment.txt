@@ -1,4 +1,0 @@
-[32mINFO    [0m test_carousel_banner:conftest.py:42 ===> Test test_carousel_banner started at 2025-01-30 15:49:15.175128
-[32mINFO    [0m test_carousel_banner:base_page.py:17 MainPage: Opening url: http://localhost
-[32mINFO    [0m test_carousel_banner:base_page.py:21 MainPage: Get element: ('xpath', "//*[@id='carousel-banner-0']/div[2]/div[1]/div/div/a/img")
-[32mINFO    [0m test_carousel_banner:conftest.py:61 ===> Test test_carousel_banner finished at 2025-01-30 15:49:17.856329

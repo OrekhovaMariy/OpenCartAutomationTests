@@ -22,7 +22,7 @@ def test_check_title_of_product(browser):
 def test_check_of_submenu_link(browser):
     page = ProductPage(browser)
     page.open(ProductPage.PRODUCT_SMARTPHONE_URL)
-    page.compare_result(plan=ProductPage.PRODUCT_SMARTPHONE_LINK_TEXT,
+    assert page.compare_result(plan=ProductPage.PRODUCT_SMARTPHONE_LINK_TEXT,
                         result=page.get_element(PRODUCT_SUBMENU_LINK).get_attribute("href"))
 
 

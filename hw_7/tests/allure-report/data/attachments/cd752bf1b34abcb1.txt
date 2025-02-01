@@ -1,4 +1,0 @@
-[32mINFO    [0m test_element_tablets_in_menu:conftest.py:42 ===> Test test_element_tablets_in_menu started at 2025-01-30 15:37:23.834932
-[32mINFO    [0m test_element_tablets_in_menu:base_page.py:17 MainPage: Opening url: http://localhost
-[32mINFO    [0m test_element_tablets_in_menu:base_page.py:21 MainPage: Get element: ('xpath', "//a[text()='Tablets']")
-[32mINFO    [0m test_element_tablets_in_menu:conftest.py:61 ===> Test test_element_tablets_in_menu finished at 2025-01-30 15:37:26.545310

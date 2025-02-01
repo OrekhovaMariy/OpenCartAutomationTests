@@ -29,12 +29,13 @@ def test_button_clickable(browser):
 def test_link_of_opencart(browser):
     page = AdminPage(browser)
     page.open(AdminPage.ADMIN_URL)
-    page.compare_result(plan=AdminPage.ADMIN_LINK_TEXT, result=page.get_element(LINK_OPENCART).get_attribute("href"))
+    assert page.compare_result(plan=AdminPage.ADMIN_LINK_TEXT, result=page.get_element(
+        LINK_OPENCART).get_attribute("href"))
 
 
 @allure.title('Проверка наличия иконки OPENCART')
 def test_validate_image_in_header(browser):
     page = AdminPage(browser)
     page.open(AdminPage.ADMIN_URL)
-    page.compare_result(plan="OpenCart", result=page.get_element(IMG_IN_HEADER).get_attribute("alt"))
-    page.compare_result(plan=AdminPage.ADMIN_IMG_CRS, result=page.get_element(IMG_IN_HEADER).get_attribute("src"))
+    assert page.compare_result(plan="OpenCart", result=page.get_element(IMG_IN_HEADER).get_attribute("alt"))
+    assert page.compare_result(plan=AdminPage.ADMIN_IMG_CRS, result=page.get_element(IMG_IN_HEADER).get_attribute("src"))

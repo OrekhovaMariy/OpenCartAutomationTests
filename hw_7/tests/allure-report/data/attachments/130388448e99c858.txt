@@ -1,4 +1,0 @@
-[32mINFO    [0m test_visibility_of_label_firstname_input:conftest.py:42 ===> Test test_visibility_of_label_firstname_input started at 2025-01-30 16:06:01.811551
-[32mINFO    [0m test_visibility_of_label_firstname_input:base_page.py:17 RegistrationPage: Opening url: http://localhost/en-gb?route=account/register
-[32mINFO    [0m test_visibility_of_label_firstname_input:base_page.py:84 Check if ('css selector', 'label[for=input-firstname]') is present
-[32mINFO    [0m test_visibility_of_label_firstname_input:conftest.py:61 ===> Test test_visibility_of_label_firstname_input finished at 2025-01-30 16:06:04.367760

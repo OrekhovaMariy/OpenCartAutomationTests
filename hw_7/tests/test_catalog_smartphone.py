@@ -23,7 +23,7 @@ def test_visibility_of_submenu(browser):
 def test_check_of_submenu_link(browser):
     page = CatalogSmartphonePage(browser)
     page.open(CatalogSmartphonePage.CATALOG_SMARTPHONE_URL)
-    page.compare_result(plan=browser.url + CatalogSmartphonePage.CATALOG_SMARTPHONE_LINK_TEXT,
+    assert page.compare_result(plan=browser.url + CatalogSmartphonePage.CATALOG_SMARTPHONE_LINK_TEXT,
                         result=page.get_element(CATALOG_LINK_TEXT).get_attribute("href"))
 
 
@@ -33,7 +33,7 @@ def test_list_button(browser):
     page.open(CatalogSmartphonePage.CATALOG_SMARTPHONE_URL)
     btn = page.get_element(CATALOG_BTN_LIST)
     btn.click()
-    page.compare_result(plan="btn btn-light active", result=btn.get_attribute("class"))
+    assert page.compare_result(plan="btn btn-light active", result=btn.get_attribute("class"))
 
 
 @allure.title('Проверка наличия всех товаров в списке Смартфонов')

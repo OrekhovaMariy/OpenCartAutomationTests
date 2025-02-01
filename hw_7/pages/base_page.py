@@ -17,19 +17,23 @@ class BasePage:
         self.logger.info("%s: Opening url: %s" % (self.class_name, url))
         return self.browser.get(url)
 
+    @allure.step("Найти элемент")
     def get_element(self, locator, timeout=3):
         self.logger.info("%s: Get element: %s" % (self.class_name, locator))
         return WebDriverWait(self.browser, timeout).until(EC.visibility_of_element_located(locator))
 
+    @allure.step("Найти элементы")
     def get_elements(self, locator, timeout=3):
         self.logger.info("%s: Get elements: %s" % (self.class_name, locator))
         return WebDriverWait(self.browser, timeout).until(EC.visibility_of_all_elements_located(locator))
 
+    @allure.step("Клик по элементу")
     def click(self, locator: tuple):
         self.logger.info("%s: Clicking element: %s" % (self.class_name, locator))
         ActionChains(self.browser).move_to_element(self.get_element(locator)).pause(0.3).click().perform()
         return self
 
+    @allure.step("Введение данных в поле")
     def input_value(self, locator: tuple, text: str):
         self.logger.info("%s: Input value %s into %s" % (self.class_name, text, locator))
         self.get_element(locator).click()
@@ -37,6 +41,7 @@ class BasePage:
         for l in text:
             self.get_element(locator).send_keys(l)
 
+    @allure.step("Проверка, что в атрибуте {atr_name} элемента по локатору {locator} имеется текст {atr_value}")
     def is_text_to_be_present_in_element_attribute(self, locator, atr_name, atr_value, timeout=3):
         try:
             self.logger.info("%s: Check text to be present in element attribute: "
@@ -53,6 +58,7 @@ class BasePage:
             )
             raise AssertionError
 
+    @allure.step("Проверка, что элемент по локатору {locator} можно кликнуть")
     def is_element_to_be_clickable(self, locator, timeout=3):
         try:
             self.logger.info("%s: Check element to be clickable: %s" % (self.class_name, locator))
@@ -65,6 +71,7 @@ class BasePage:
             )
             raise AssertionError
 
+    @allure.step("Проверка, что в элементе по локатору {locator} имеется текст {atr_value}")
     def is_text_to_be_present_in_element(self, locator, atr_value, timeout=3):
         try:
             self.logger.info("%s: Check text to be present in element:"
@@ -79,6 +86,7 @@ class BasePage:
             )
             raise AssertionError
 
+    @allure.step("Проверка, что локатор {locator} имеется на странице")
     def is_present(self, locator, timeout=3):
         try:
             self.logger.info(f"Check if {locator} is present")
@@ -91,6 +99,7 @@ class BasePage:
             )
             raise AssertionError
 
+    @allure.step("Сравнение фактического значения {result} и планового {plan}")
     def compare_result(self, result, plan):
         if plan != result:
             allure.attach(
@@ -99,3 +108,5 @@ class BasePage:
                 attachment_type=allure.attachment_type.PNG
             )
             raise AssertionError
+        else:
+            return True

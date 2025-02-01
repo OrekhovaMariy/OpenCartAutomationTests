@@ -1,4 +1,0 @@
-[32mINFO    [0m test_featured:conftest.py:42 ===> Test test_featured started at 2025-01-30 16:05:36.497430
-[32mINFO    [0m test_featured:base_page.py:17 MainPage: Opening url: http://localhost
-[32mINFO    [0m test_featured:base_page.py:84 Check if ('xpath', "//h3[text()='Fetured']") is present
-[32mINFO    [0m test_featured:conftest.py:61 ===> Test test_featured finished at 2025-01-30 16:05:42.464058

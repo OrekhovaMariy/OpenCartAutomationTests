@@ -1,4 +1,0 @@
-[32mINFO    [0m test_link_of_opencart:conftest.py:42 ===> Test test_link_of_opencart started at 2025-01-30 15:48:01.924698
-[32mINFO    [0m test_link_of_opencart:base_page.py:17 AdminPage: Opening url: http://localhost/administration
-[32mINFO    [0m test_link_of_opencart:base_page.py:21 AdminPage: Get element: ('xpath', "//footer/a[text()='OpenCart']")
-[32mINFO    [0m test_link_of_opencart:conftest.py:61 ===> Test test_link_of_opencart finished at 2025-01-30 15:48:04.586795

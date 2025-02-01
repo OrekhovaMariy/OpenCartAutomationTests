@@ -1,4 +1,0 @@
-[32mINFO    [0m test_check_of_submenu_link:conftest.py:42 ===> Test test_check_of_submenu_link started at 2025-01-30 15:49:32.652056
-[32mINFO    [0m test_check_of_submenu_link:base_page.py:17 ProductPage: Opening url: http://localhost/en-gb/product/smartphone/htc-touch-hd
-[32mINFO    [0m test_check_of_submenu_link:base_page.py:21 ProductPage: Get element: ('link text', 'HTC Touch HD')
-[32mINFO    [0m test_check_of_submenu_link:conftest.py:61 ===> Test test_check_of_submenu_link finished at 2025-01-30 15:49:35.460493

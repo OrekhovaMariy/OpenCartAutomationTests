@@ -15,7 +15,7 @@ def test_visibility_of_menu(browser):
 def test_element_tablets_in_menu(browser):
     page = MainPage(browser)
     page.open("")
-    page.compare_result(plan=MainPage.MAIN_TABLETS_LINK_TEXT,
+    assert page.compare_result(plan=MainPage.MAIN_TABLETS_LINK_TEXT,
                         result=page.get_element(MAIN_TABLETS_IN_MENU).get_attribute("href"))
 
 
@@ -24,7 +24,7 @@ def test_carousel_banner(browser):
     page = MainPage(browser)
     page.open("")
     el = page.get_element(MAIN_CAROUSEL_BANNER, 10)
-    page.compare_result(plan="iPhone 6", result=el.get_attribute("alt"))
+    assert page.compare_result(plan="iPhone 6", result=el.get_attribute("alt"))
 
 
 @allure.title('Проверка наличия описания товаров')

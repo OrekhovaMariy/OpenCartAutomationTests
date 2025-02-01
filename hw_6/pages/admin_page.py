@@ -9,9 +9,9 @@ class AdminPage(BasePage):
     PRODUCT_NAME = "Smartphone"
     MODEL = "u-1125"
     SEO = "smartphone_u_1125"
-    def __init__(self, browser):
-        super().__init__(browser)
-        self.browser.get(self.browser.url + self.ADMIN_URL)
+
+    def open(self):
+        self.browser.get(f"{self.browser.url}{self.ADMIN_URL}")
 
     def logining_in_admin(self, username_input, password_input, username, password, submit_btn):
         self.input_value(username_input, username)

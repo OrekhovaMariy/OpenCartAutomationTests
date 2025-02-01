@@ -1,4 +1,0 @@
-[32mINFO    [0m test_visibility_of_submenu:conftest.py:42 ===> Test test_visibility_of_submenu started at 2025-01-30 15:36:40.397093
-[32mINFO    [0m test_visibility_of_submenu:base_page.py:17 CatalogSmartphonePage: Opening url: http://localhost/en-gb/catalog/smartphone
-[32mINFO    [0m test_visibility_of_submenu:base_page.py:84 Check if ('id', 'product-list') is present
-[32mINFO    [0m test_visibility_of_submenu:conftest.py:61 ===> Test test_visibility_of_submenu finished at 2025-01-30 15:36:43.324406
