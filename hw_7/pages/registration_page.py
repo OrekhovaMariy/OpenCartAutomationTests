@@ -6,12 +6,12 @@ from hw_7.pages.base_page import BasePage
 class RegistrationPage(BasePage):
     REGISTRATION_URL = "/en-gb?route=account/register"
     REGISTRATION_LINK_TEXT = "http://172.28.60.97/en-gb?route=account/login"
-    REGISTRATION_SUCCESS_TEXT = "Your Account Has Been Created!"
-    REGISTRATION_DANGEROUS_TEXT = "Warning: E-Mail Address is already registered!"
-    FIRSTNAME = "mary"
+    FIRSTNAME = "mar"
     LASTNAME = "orekh"
     EMAIL = "mar@mail.ru"
-    PASSWORD = "121121"
+    PASSWORD = "orekh"
+    REGISTRATION_SUCCESS_TEXT = "Your Account Has Been Created!"
+    REGISTRATION_DANGEROUS_TEXT = "Warning: E-Mail Address is already registered!"
 
     @allure.step("открытие страницы регистрации")
     def open(self, path=""):

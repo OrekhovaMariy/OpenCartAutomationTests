@@ -16,6 +16,6 @@ class CatalogSmartphonePage(BasePage):
                                          f"{BASE_LINK}/en-gb/catalog/cameras",
                                          f"{BASE_LINK}/en-gb/catalog/mp3-players"]
 
-    @allure.step("открытие страницы каталога")
+    @allure.step("открытие страницы с каталогом")
     def open(self, path=""):
         self._open(self.browser.url + path)

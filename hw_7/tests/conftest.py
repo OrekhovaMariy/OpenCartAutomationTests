@@ -1,6 +1,7 @@
 import datetime
 import os
 import random
+from email.policy import default
 
 import allure
 import pytest
@@ -14,9 +15,10 @@ from selenium.webdriver.firefox.options import Options as FFOptions
 
 def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
+    parser.addoption("--url", action="store", default="http://172.28.60.97")
     parser.addoption("--executor", "-U", action="store", default="127.0.0.1")
     parser.addoption("--log_level", action="store", default="INFO")
-    parser.addoption("--url", action="store", default="http://172.28.60.97")
+    parser.addoption("--bv")
 
 
 log_map = {
@@ -28,9 +30,12 @@ log_map = {
 @pytest.fixture
 def browser(request):
     browser = request.config.getoption("--browser")
+    url = request.config.getoption("--url")
     executor = request.config.getoption("--executor")
     log_level = request.config.getoption("--log_level")
-    url = request.config.getoption("--url")
+    version = request.config.getoption("--bv")
+
+    executor_url = f"http://{executor}:4444/wd/hub"
 
     os.makedirs("logs", exist_ok=True)
 
@@ -47,21 +52,19 @@ def browser(request):
     elif browser == "firefox":
         options = FFOptions()
     else:
-        raise ValueError("Browser name must be either 'chrome' or 'firefox'")
+        raise ValueError("Browser name must be either 'chrome', 'firefox' or 'edge'")
 
     caps = {
         "browserName": browser,
-        # "selenoid:options": {
-        #     "enableLog": log_level
-        # },
-        # "acceptInsecureCerts": True
+        "browserVersion": version,
+        "acceptInsecureCerts": True
     }
 
     for k, v in caps.items():
         options.set_capability(k, v)
 
     driver = webdriver.Remote(
-        command_executor=f"http://{executor}:4444/wd/hub",
+        command_executor=executor_url,
         options=options
     )
 
@@ -81,4 +84,3 @@ def browser(request):
     driver.url = url
 
     return driver
-

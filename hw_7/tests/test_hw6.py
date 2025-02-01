@@ -61,7 +61,7 @@ def test_registration_new_client(browser):
     reg_page = RegistrationPage(browser)
     reg_page.open(RegistrationPage.REGISTRATION_URL)
     reg_page.filling_form(REGISTRATION_FIRST_NAME_INPUT, REGISTRATION_LAST_NAME_INPUT,
-        REGISTRATION_MAIL_INPUT, REGISTRATION_PASSWORD_INPUT, RegistrationPage.FIRSTNAME, RegistrationPage.LASTNAME,
+        REGISTRATION_MAIL_INPUT, REGISTRATION_PASSWORD_INPUT,RegistrationPage.FIRSTNAME, RegistrationPage.LASTNAME,
         RegistrationPage.EMAIL, RegistrationPage.PASSWORD) \
         .click(REGISTRATION_AGREE_CHECKBOX) \
         .click(REGISTRATION_SUBMIT_BTN)

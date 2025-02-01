@@ -7,11 +7,11 @@ class AdminPage(BasePage):
     ADMIN_PAGE_URL = "/administration/index.php?route=common/dashboard&user_token="
     ADMIN_LINK_TEXT = "https://www.open-cart.com" # correct link = "https://www.opencart.com"
     ADMIN_IMG_CRS = "http://172.28.60.97/administration/view/image/logo.png"
-    LOGIN = "user"
-    PASSWORD = "bitnami"
     PRODUCT_NAME = "Smartphone"
     MODEL = "u-1125"
     SEO = "smartphone_u_1125"
+    LOGIN = "user"
+    PASSWORD = "bitnami"
 
     @allure.step("открытие страницы администратора")
     def open(self, path=""):
