@@ -17,10 +17,10 @@ def grep_request(request_str: str) -> str:
 
 def main():
     current_date_time = datetime.now()
-    users = make_request("ps aux --sort=-user | awk '{print $1}' | uniq").splitlines()
+    users = make_request("ps aux --sort=-user --no-heading | awk '{print $1}' | uniq").splitlines()
     users_str = '- Пользователи системы: %s' % ', '.join(users)
     count_of_proc = '\n- Процессов запущено: %s' % ': '.join(
-        make_request("ps aux | awk '{print $1}' | wc -l").splitlines())
+        make_request("ps aux --no-heading | awk '{print $1}' | wc -l").splitlines())
 
     user_proc = '\n- Пользовательских процессов:'
     for user in users:
