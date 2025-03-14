@@ -5,7 +5,7 @@ from hw_7.pages.base_page import BasePage
 
 class RegistrationPage(BasePage):
     REGISTRATION_URL = "/en-gb?route=account/register"
-    REGISTRATION_LINK_TEXT = "http://172.28.60.97/en-gb?route=account/login"
+    REGISTRATION_LINK_TEXT = "http://172.17.0.1/en-gb?route=account/login"
     FIRSTNAME = "mar"
     LASTNAME = "orekh"
     EMAIL = "mar@mail.ru"

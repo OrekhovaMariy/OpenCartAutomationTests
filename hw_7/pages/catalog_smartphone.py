@@ -4,7 +4,7 @@ from hw_7.pages.base_page import BasePage
 
 
 class CatalogSmartphonePage(BasePage):
-    BASE_LINK = "http://172.28.60.97"
+    BASE_LINK = "http://172.17.0.1"
     CATALOG_SMARTPHONE_URL = "/en-gb/catalog/smartphone"
     CATALOG_SMARTPHONE_LINK_TEXT = "/en-gb/catalog/smartphone"
     CATALOG_SMARTPHONE_LIST_LINK_TEXT = [f"{BASE_LINK}/en-gb/catalog/desktops",

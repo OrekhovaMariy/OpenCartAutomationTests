@@ -38,8 +38,9 @@ class BasePage:
         self.logger.info("%s: Input value %s into %s" % (self.class_name, text, locator))
         self.get_element(locator).click()
         self.get_element(locator).clear()
-        for l in text:
-            self.get_element(locator).send_keys(l)
+        self.get_element(locator).send_keys(text)
+        # for l in text:
+        #     self.get_element(locator).send_keys(l)
 
     @allure.step("проверка наличия текста {atr_value} в атрибуте элемента {atr_name}")
     def is_text_to_be_present_in_element_attribute(self, locator, atr_name, atr_value, timeout=3):
