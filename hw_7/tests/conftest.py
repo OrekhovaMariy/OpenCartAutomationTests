@@ -1,6 +1,6 @@
 import datetime
 import os
-import random
+import time
 from email.policy import default
 
 import allure
@@ -15,7 +15,7 @@ from selenium.webdriver.firefox.options import Options as FFOptions
 
 def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
-    parser.addoption("--url", action="store", default="http://172.28.60.97")
+    parser.addoption("--url", action="store", default="http://172.17.0.1")
     parser.addoption("--executor", "-U", action="store", default="127.0.0.1")
     parser.addoption("--log_level", action="store", default="INFO")
     parser.addoption("--bv")
@@ -40,10 +40,12 @@ def browser(request):
     os.makedirs("logs", exist_ok=True)
 
     logger = logging.getLogger(request.node.name)
-    file_handler = logging.FileHandler(f"logs/{request.node.name}.log")
-    file_handler.setFormatter(logging.Formatter('%(levelname)s %(message)s'))
-    logger.addHandler(file_handler)
-    logger.setLevel(level=log_level)
+    log_file = f"logs/{request.node.name}.log"
+    if not logger.handlers:
+        file_handler = logging.FileHandler(log_file)
+        file_handler.setFormatter(logging.Formatter('%(levelname)s %(message)s'))
+        logger.addHandler(file_handler)
+        logger.setLevel(level=log_level)
 
     logger.info("===> Test %s started at %s" % (request.node.name, datetime.datetime.now()))
 
@@ -52,7 +54,7 @@ def browser(request):
     elif browser == "firefox":
         options = FFOptions()
     else:
-        raise ValueError("Browser name must be either 'chrome', 'firefox' or 'edge'")
+        raise ValueError("Browser name must be either 'chrome' or 'firefox'")
 
     caps = {
         "browserName": browser,
