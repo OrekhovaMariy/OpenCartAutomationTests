@@ -2,7 +2,7 @@ import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException, ElementNotInteractableException, NoSuchElementException
 
 from hw_7.tests.conftest import browser
 
@@ -32,6 +32,23 @@ class BasePage:
         self.logger.info("%s: Clicking element: %s" % (self.class_name, locator))
         ActionChains(self.browser).move_to_element(self.get_element(locator)).pause(0.3).click().perform()
         return self
+    # def click(self, locator):
+    #     """ Click on element"""
+    #     try:
+    #         element = self.get_element(locator)
+    #         if element.is_displayed() and element.is_enabled():
+    #             ActionChains(self.browser).move_to_element(element).pause(0.5).click().perform()
+    #         else:
+    #             raise ElementNotInteractableException("Элемент не виден или не доступен для клика.")
+    #     except (ElementNotInteractableException, NoSuchElementException):
+    #         # Если элемент не виден или не найден, используем JavaScript
+    #         try:
+    #             element = self.browser.find_element(locator)
+    #             self.browser.execute_script("arguments[0].click();", element)
+    #         except NoSuchElementException:
+    #             raise NoSuchElementException(f"Элемент с локатором {locator} не найден.")
+    #
+    #     return element
 
     @allure.step("введение данных")
     def input_value(self, locator: tuple, text: str):

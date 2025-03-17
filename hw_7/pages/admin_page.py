@@ -1,5 +1,9 @@
 import allure
 from hw_7.pages.base_page import BasePage
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
 
 
 class AdminPage(BasePage):
@@ -44,6 +48,20 @@ class AdminPage(BasePage):
         self.logger.info("Opening admin product page")
         self.click(menu_catalog_locator)
         self.click(menu_product_locator)
+
+    # @allure.step("search_customers_in_main_menu")
+    # def search_customers_in_main_menu(self):
+    #     ActionChains(self.browser).move_to_element(self.get_element((By.XPATH, "//*[@id='menu-customer'] //*[text()=' Customers']"))).pause(0.3).click().perform()
+    #     WebDriverWait(self.browser, 10).until(EC.text_to_be_present_in_element_attribute((By.XPATH, "//*[@id='menu-customer'] //*[text()=' Customers']"),
+    #                                                     "aria-expanded", "true"))
+    #     return self
+    #
+    # @allure.step("open_customer_list")
+    # def open_customer_list(self):
+    #     ActionChains(self.browser).move_to_element(self.get_element((By.XPATH, "//*[@id='collapse-5'] //*[text()='Customers']"))).pause(
+    #         0.3).click().perform()
+    #     assert self.get_element((By.XPATH, "//div[text()=' Customer List']")), 'Не удалось открыть список покупателей'
+    #     return self
 
     @allure.step("выбор товара для удаления")
     def select_product_for_delete(self, menu_catalog_locator, menu_product_locator, product_name_locator, filter_btn,

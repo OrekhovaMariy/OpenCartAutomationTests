@@ -27,6 +27,9 @@ def test_add_new_product(browser):
                            USER_PASSWORD, AdminPage.LOGIN, AdminPage.PASSWORD, ADMIN_SUBMIT_BTN)
     admin_page.get_element(ADMIN_DASHBOARD)
     admin_page.open_admin_product_page(ADMIN_CATALOG, ADMIN_PRODUCTS)
+    # admin_page.search_customers_in_main_menu()
+    # admin_page.open_customer_list()
+
     admin_page.click(ADMIN_BTN_ADD_PRODUCT)
     admin_page.get_element(ADMIN_ADD_PRODUCT_CART)
     if len(admin_page.get_elements(ADMIN_FIND_TAB_LIST_OF_PRODUCT_CART)) == len(ADMIN_TAB_LIST_OF_PRODUCT_CART) + 1:

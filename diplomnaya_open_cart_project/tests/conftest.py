@@ -10,10 +10,12 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FFOptions
 
+from diplomnaya_open_cart_project.tests_data.tests_data import BASE_URL
+
 
 def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
-    parser.addoption("--url", action="store", default="http://172.17.0.1")
+    parser.addoption("--url", action="store", default=BASE_URL)
     parser.addoption("--executor", "-U", action="store", default="127.0.0.1")
     parser.addoption("--log_level", action="store", default="INFO")
     parser.addoption("--bv")
