@@ -1,0 +1,26 @@
+INFO ===> Test test_registration_new_client started at 2025-03-18 21:57:39.621957
+INFO RegistrationPage: Opening url: http://172.17.0.1/en-gb?route=account/register
+INFO Filling registration form
+INFO RegistrationPage: Input value mar into ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Input value orekh into ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Input value mar@mail.ru into ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Input value orekh into ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Clicking element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Clicking element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('link text', 'Your Account Has Been Created!')
+INFO Check if ('link text', 'Your Account Has Been Created!') is present
+INFO ===> Test test_registration_new_client finished at 2025-03-18 21:57:46.415566

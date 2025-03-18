@@ -10,7 +10,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FFOptions
 
-from diplomnaya_open_cart_project.tests_data.tests_data import BASE_URL
+from diplomnaya_open_cart_project.test_data.tests_data import BASE_URL
 
 
 def pytest_addoption(parser):

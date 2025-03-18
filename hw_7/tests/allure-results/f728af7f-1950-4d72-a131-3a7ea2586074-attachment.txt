@@ -1,0 +1,26 @@
+INFO     test_registration_new_client:conftest.py:50 ===> Test test_registration_new_client started at 2025-03-18 21:57:39.621957
+INFO     test_registration_new_client:base_page.py:17 RegistrationPage: Opening url: http://172.17.0.1/en-gb?route=account/register
+INFO     test_registration_new_client:registration_page.py:23 Filling registration form
+INFO     test_registration_new_client:base_page.py:55 RegistrationPage: Input value mar into ('css selector', 'input[name=firstname]')
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO     test_registration_new_client:base_page.py:55 RegistrationPage: Input value orekh into ('xpath', "//input[@name='lastname']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO     test_registration_new_client:base_page.py:55 RegistrationPage: Input value mar@mail.ru into ('xpath', "//input[@name='email']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO     test_registration_new_client:base_page.py:55 RegistrationPage: Input value orekh into ('xpath', "//input[@name='password']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO     test_registration_new_client:base_page.py:32 RegistrationPage: Clicking element: ('xpath', "//input[@name='agree']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('xpath', "//input[@name='agree']")
+INFO     test_registration_new_client:base_page.py:32 RegistrationPage: Clicking element: ('css selector', "button[type='submit']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('css selector', "button[type='submit']")
+INFO     test_registration_new_client:base_page.py:22 RegistrationPage: Get element: ('link text', 'Your Account Has Been Created!')
+INFO     test_registration_new_client:base_page.py:110 Check if ('link text', 'Your Account Has Been Created!') is present
+INFO     test_registration_new_client:conftest.py:81 ===> Test test_registration_new_client finished at 2025-03-18 21:57:46.415566

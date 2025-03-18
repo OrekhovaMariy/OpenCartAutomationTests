@@ -2,32 +2,18 @@ import requests
 import urllib.parse
 from requests import Response
 
-from diplomnaya_open_cart_project.tests.conftest import BASE_URL
-from diplomnaya_open_cart_project.tests_data.tests_data import AdminPageData
+from diplomnaya_open_cart_project.test_data.tests_data import ID_SESSION_URL
+from diplomnaya_open_cart_project.test_data.tests_data import AdministrationPageData
 
 
 def get_id_session():
-    crm_url = BASE_URL + "/index.php?route=api/login"
-    s = requests.Session()
+    payload = {'username': 'Default',
+               'key': 'cf2084942495b3b2ddb2a5c7e1d56521a42503e2712e51aaa4ef9f441503eb9e4de1eb89bf66a1bd775acb9da2a44'
+                      'd0a7a9488aabc4784010d7e14e6a9d8d74ac86b200c9456aca320ecc56d4dbf0e8b5cbd606d0c6c59483d85612869'
+                      'c190779eb3ebde5ac220da5befed8c877f0533809752edad3cab3ce62d9bab076836f2'}
 
-    user_name = AdminPageData.LOGIN
-    key = 'L3MYyzlYMRL8gBcpCm6CdrVarFUXtPORZkJKP7vgaY8M8EIZWOr3EJxq'
-    # Actually, key is 256 character-long
+    response = requests.request("POST", ID_SESSION_URL, data=payload)
 
-    s.post(crm_url, data={'username': user_name, 'key': key}).text
+    print(response.json())
 
-    str_of_data = '{"user_auth":{ "user_name":"RestUser","password" : "941589cd8fb0bd94d9148388bd838efa"}}'
-    payload = {"method": "login",
-               "input_type": "JSON",
-               "response_type": "JSON",
-               "rest_data":str_of_data}
-    data = urllib.parse.urlencode(payload)
-    print(data)
-    # data = 'method=login&input_type=JSON&response_type=JSON&rest_data=%7B%22user_auth%22%3A%7B%22user_name%22%3A%22RestUser%22%2C%20%22password%22%3A%22941589cd8fb0bd94d9148388bd838efa%22%7D%7D'
-    headers = {
-        'Content-Type': 'application/x-www-form-urlencoded',
-    }
-
-    response = requests.request("POST", CRM_URL, headers=headers, params=data)
-
-    print(response.text)
+get_id_session()

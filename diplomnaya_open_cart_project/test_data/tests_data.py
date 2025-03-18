@@ -4,8 +4,9 @@ from faker import Faker
 
 BASE_URL = "http://172.17.0.1"
 ALERT_SUCCESS_MODIFIED_PRODUCTS = "Success: You have modified products!"
-INFO_DB = {"dbname": "bitnami_opencart", "user": "bn_opencart",
-                        "password": "", "host": "172.17.0.1:3306"}
+ALERT_SUCCESS_MODIFIED_CUSTOMER = "Success: You have modified customers!"
+SELECT_CUSTOMER_BY_EMAIL = ("SELECT * FROM bitnami_opencart.oc_customer WHERE oc_customer.email = ")
+ID_SESSION_URL = BASE_URL + "/index.php?route=api/account/login"
 
 
 class AdministrationPageData:

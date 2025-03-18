@@ -4,7 +4,7 @@
 version: '2'
 services:
   mariadb:
-    image: docker.io/bitnami/mariadb:11.3
+    image: docker.io/bitnami/mariadb:latest
     ports:
       - '3306:3306'
     environment:
@@ -15,7 +15,7 @@ services:
     volumes:
       - 'mariadb_data:/bitnami/mariadb'
   opencart:
-    image: docker.io/bitnami/opencart:4
+    image: docker.io/bitnami/opencart:latest
     ports:
       - '80:8080'
       - '443:8443'

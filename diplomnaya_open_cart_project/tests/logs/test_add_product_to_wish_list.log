@@ -1,0 +1,95 @@
+INFO ===> Test test_add_product_to_wish_list started at 2025-03-18 21:49:29.963735
+INFO Registration new customer
+INFO RegistrationPage: Opening url: http://172.17.0.1/en-gb?route=account/register
+INFO Filling registration form
+INFO RegistrationPage: Input value Ангелина into ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Input value Максимова into ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Input value МаксимоваА@mail.ru into ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Input value 121maxa121 into ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Clicking element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Clicking element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('css selector', "button[type='submit']")
+INFO Customer with emai=МаксимоваА@mail.ru was created
+INFO RegistrationPage: Get element: ('xpath', "//h1[text()='Your Account Has Been Created!']")
+INFO AdministrationPage: Opening url: http://172.17.0.1/administration
+INFO AdministrationPage: Input value user into ('css selector', '#input-username')
+INFO AdministrationPage: Get element: ('css selector', '#input-username')
+INFO AdministrationPage: Get element: ('css selector', '#input-username')
+INFO AdministrationPage: Get element: ('css selector', '#input-username')
+INFO AdministrationPage: Input value bitnami into ('name', 'password')
+INFO AdministrationPage: Get element: ('name', 'password')
+INFO AdministrationPage: Get element: ('name', 'password')
+INFO AdministrationPage: Get element: ('name', 'password')
+INFO AdministrationPage: Clicking element: ('css selector', "button[type='submit']")
+INFO AdministrationPage: Get element: ('css selector', "button[type='submit']")
+INFO Deleting customer
+INFO CustomersPage: Clicking element: ('xpath', "//li[@id='menu-system']")
+INFO CustomersPage: Get element: ('xpath', "//li[@id='menu-system']")
+INFO CustomersPage: Clicking element: ('xpath', "//ul[@id='collapse-5'] //*[text()='Customers']")
+INFO CustomersPage: Get element: ('xpath', "//ul[@id='collapse-5'] //*[text()='Customers']")
+INFO ===> Test test_add_product_to_wish_list finished at 2025-03-18 21:49:45.288657
+INFO ===> Test test_add_product_to_wish_list started at 2025-03-18 21:55:30.305032
+INFO Registration new customer
+INFO RegistrationPage: Opening url: http://172.17.0.1/en-gb?route=account/register
+INFO Filling registration form
+INFO RegistrationPage: Input value Евпраксия into ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Input value Кудрявцева into ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Input value КудрявцеваЕ@mail.ru into ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Input value 121maxa121 into ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Clicking element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Clicking element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('xpath', "//h1[text()='Your Account Has Been Created!']")
+INFO ===> Test test_add_product_to_wish_list finished at 2025-03-18 21:55:39.694206
+INFO ===> Test test_add_product_to_wish_list started at 2025-03-18 22:05:39.243134
+INFO Registration new customer
+INFO RegistrationPage: Opening url: http://172.17.0.1/en-gb?route=account/register
+INFO Filling registration form
+INFO RegistrationPage: Input value Глафира into ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Get element: ('css selector', 'input[name=firstname]')
+INFO RegistrationPage: Input value Журавлева into ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='lastname']")
+INFO RegistrationPage: Input value ЖуравлеваГ@mail.ru into ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='email']")
+INFO RegistrationPage: Input value 121maxa121 into ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='password']")
+INFO RegistrationPage: Clicking element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Get element: ('xpath', "//input[@name='agree']")
+INFO RegistrationPage: Clicking element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('css selector', "button[type='submit']")
+INFO RegistrationPage: Get element: ('xpath', "//h1[text()='Your Account Has Been Created!']")
+INFO ===> Test test_add_product_to_wish_list finished at 2025-03-18 22:05:48.537521

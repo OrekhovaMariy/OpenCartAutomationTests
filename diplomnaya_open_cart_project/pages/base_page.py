@@ -40,7 +40,7 @@ class BasePage:
         self.get_element(locator).send_keys(text)
 
     @allure.step("введение данных посимвольно")
-    def input_value(self, locator: tuple, text: str):
+    def input_value_by_symbol(self, locator: tuple, text: str):
         self.logger.info("%s: Input value %s by symbol into %s" % (self.class_name, text, locator))
         self.get_element(locator).click()
         self.get_element(locator).clear()
