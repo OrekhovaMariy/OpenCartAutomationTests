@@ -1,19 +1,50 @@
+import logging
 import requests
-import urllib.parse
-from requests import Response
 
-from diplomnaya_open_cart_project.test_data.tests_data import ID_SESSION_URL
-from diplomnaya_open_cart_project.test_data.tests_data import AdministrationPageData
+from diplomnaya_open_cart_project.test_data.tests_data import (ID_SESSION_URL, ADD_PRODUCT_TO_CART_URL, DEFAULT_USER,
+                                                               GET_PRODUCT_CART_URL, REMOVE_PRODUCT_CART_URL,
+                                                               EDIT_PRODUCT_CART_URL)
 
 
-def get_id_session():
-    payload = {'username': 'Default',
-               'key': 'cf2084942495b3b2ddb2a5c7e1d56521a42503e2712e51aaa4ef9f441503eb9e4de1eb89bf66a1bd775acb9da2a44'
-                      'd0a7a9488aabc4784010d7e14e6a9d8d74ac86b200c9456aca320ecc56d4dbf0e8b5cbd606d0c6c59483d85612869'
-                      'c190779eb3ebde5ac220da5befed8c877f0533809752edad3cab3ce62d9bab076836f2'}
+class ApiRequests:
+    def __init__(self, api_token):
+        """АПИ запросы"""
+        self.api_token = api_token
+        self.logger = logging.getLogger(__name__)
 
-    response = requests.request("POST", ID_SESSION_URL, data=payload)
+    def get_id_session(self):
+        self.logger.info(f'Getting id session')
+        payload = {'username': {DEFAULT_USER},
+                   'key': self.api_token}
+        result = requests.request("POST", ID_SESSION_URL, data=payload).json()['api_token']
+        self.logger.info(f'ID session = {result}')
+        return result
 
-    print(response.json())
+    def add_product_to_cart(self, product_id, quantity):
+        self.logger.info(f'Add product with id = %s, quantity = %s  to cart' % (product_id, quantity))
+        url = ADD_PRODUCT_TO_CART_URL + self.api_token
+        payload = {'product_id': product_id,
+                   'quantity': quantity}
+        response = requests.request("POST", url, data=payload)
+        return response.json()
 
-get_id_session()
+    def check_product_cart(self):
+        self.logger.info(f'Check product cart')
+        url = GET_PRODUCT_CART_URL + self.api_token
+        response = requests.request("POST", url)
+        return response.json()
+
+    def edit_product_cart(self, key_cart, quantity):
+        self.logger.info(f'Edit product cart with key_cart = %s, new quantity = %s' % (key_cart, quantity))
+        url = EDIT_PRODUCT_CART_URL + self.api_token
+        payload = {'key': key_cart,
+                   'quantity': quantity}
+        response = requests.request("POST", url, data=payload)
+        return response.json()
+
+    def remove_cart(self, key_cart):
+        self.logger.info(f'Remove cart with key_cart = %s' % key_cart)
+        url = REMOVE_PRODUCT_CART_URL + self.api_token
+        payload = {'key': key_cart}
+        response = requests.request("POST", url, data=payload)
+        return response.json()

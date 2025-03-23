@@ -1,5 +1,6 @@
 import datetime
 import os
+from email.policy import default
 
 import allure
 import pytest
@@ -17,14 +18,9 @@ def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
     parser.addoption("--url", action="store", default=BASE_URL)
     parser.addoption("--executor", "-U", action="store", default="127.0.0.1")
+    parser.addoption("--vnc", action="store_true", default=True)
     parser.addoption("--log_level", action="store", default="INFO")
     parser.addoption("--bv")
-
-
-log_map = {
-    "DEBUG": logging.DEBUG,
-    "INFO": logging.INFO
-}
 
 
 @pytest.fixture
@@ -32,6 +28,7 @@ def browser(request):
     browser = request.config.getoption("--browser")
     url = request.config.getoption("--url")
     executor = request.config.getoption("--executor")
+    vnc = request.config.getoption("--vnc")
     log_level = request.config.getoption("--log_level")
     version = request.config.getoption("--bv")
 
@@ -59,7 +56,10 @@ def browser(request):
     caps = {
         "browserName": browser,
         "browserVersion": version,
-        "acceptInsecureCerts": True
+        "acceptInsecureCerts": True,
+        "selenoid:options":{
+            "enableVNC": vnc,
+        }
     }
 
     for k, v in caps.items():

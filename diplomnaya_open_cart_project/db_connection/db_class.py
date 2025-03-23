@@ -1,7 +1,9 @@
 import mysql.connector as mariadb
+import logging
+import requests
 from mysql.connector import Error
 
-from diplomnaya_open_cart_project.test_data.tests_data import SELECT_CUSTOMER_BY_EMAIL
+from diplomnaya_open_cart_project.test_data.tests_data import DataBaseRequests
 
 
 class DBConnection:
@@ -11,19 +13,76 @@ class DBConnection:
         """Подключение к БД"""
         self.connection = mariadb.connect(**self.INFO_DB)
         self.cursor = self.connection.cursor()
-        print("connection establish")
+        self.logger = logging.getLogger(__name__)
 
     def db_disconnect(self):
         """Отключение от БД"""
         self.cursor.close()
         self.connection.close()
+        self.logger.info(f'Data base disconnected')
 
-    def select_customer_by_email(self, user: str):
-        """Поиск пользователя по email"""
-        self.cursor.execute(f"{SELECT_CUSTOMER_BY_EMAIL}'{user}'")
-        print(self.cursor.fetchone())
-        self.connection.commit()
-        self.db_disconnect()
+    def check_ip_in_system(self):
+        """Проверка наличия ip в системе"""
+        self.logger.info(f'Checking ip in system')
+        try:
+            self.cursor.execute(DataBaseRequests.CHECKING_IP_BY_SELECT)
+            if not self.cursor.fetchone():
+                self.logger.info(f'IP absent. Insert IP')
+                self.cursor.execute(DataBaseRequests.INSERT_IP)
+                self.connection.commit()
+            else:
+                self.logger.info(f'IP in system')
+        except Exception as e:
+            self.logger.error(f'Error processing request: {e}', exc_info=True)
 
-db = DBConnection()
-db.select_customer_by_email("oreh@mail.ru")
+    def delete_customer_by_email(self, customer: str):
+        """Удаление пользователя по email"""
+        self.logger.info(f'Deleting customer by email: {customer}')
+        try:
+            self.cursor.execute(f"{DataBaseRequests.DELETE_CUSTOMER_BY_EMAIL}'{customer}'")
+            self.connection.commit()
+        except Exception as e:
+            self.logger.error(f'Error processing request: {e}', exc_info=True)
+
+    def get_api_token(self):
+        """Получение  api_token"""
+        self.logger.info(f'Getting api token')
+        try:
+            self.cursor.execute(DataBaseRequests.GET_API_KEY)
+            result = self.cursor.fetchone()
+            self.logger.info(f'Api token = {result}')
+            return result
+        except Exception as e:
+            self.logger.error(f'Error processing request: {e}', exc_info=True)
+
+    def get_products_with_value(self, value):
+        """Получение списка продуктов с количеством равным, указанному количеству"""
+        self.logger.info(f'Getting products with value = {value}')
+        try:
+            self.cursor.execute(f"{DataBaseRequests.PRODUCTS_WITH_VALUE}'{value}'")
+            result = self.cursor.fetchall()
+            self.logger.info(f'{len(result)} Products got')
+            return result
+        except Exception as e:
+            self.logger.error(f'Error processing request: {e}', exc_info=True)
+
+    def get_products_with_value_more_than_value(self, value):
+        """Получение списка продуктов с количеством больше, указанного количества"""
+        self.logger.info(f'Getting products with value > {value}')
+        try:
+            self.cursor.execute(f"{DataBaseRequests.PRODUCTS_VALUE_MORE_THAN}'{value}'")
+            result = self.cursor.fetchall()
+            self.logger.info(f'{len(result)} Products got')
+            return result
+        except Exception as e:
+            self.logger.error(f'Error processing request: {e}', exc_info=True)
+
+    def set_product_value(self, product_model, value):
+        """Изменение количества товара"""
+        self.logger.info(f'Setting product value = {value}')
+        try:
+            self.cursor.execute(f"{DataBaseRequests.SET_PRODUCT_VALUE_1}'{value}'{DataBaseRequests.SET_PRODUCT_VALUE_2}'{product_model}'")
+            self.connection.commit()
+            self.logger.info(f'Product value={value} was set')
+        except Exception as e:
+            self.logger.error(f'Error processing request: {e}', exc_info=True)

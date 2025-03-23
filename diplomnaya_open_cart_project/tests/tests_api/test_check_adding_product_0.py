@@ -1,0 +1,34 @@
+import allure
+import random
+import pytest
+
+from diplomnaya_open_cart_project.tests.precondition_postcondition_3 import get_api_token, delete_product_cart
+from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
+from diplomnaya_open_cart_project.test_data.tests_data import AdministrationPageData
+from diplomnaya_open_cart_project.rest_api.api_requests import ApiRequests
+from diplomnaya_open_cart_project.db_connection.db_class import DBConnection
+
+
+@allure.title('Проверка отображения товара в корзине, количество которого равно 0')
+def test_check_adding_product_0(browser, add_new_product, quantity=0):
+    api_token = get_api_token(browser)
+    DBConnection().set_product_value(product_model=AdministrationPageData.MODEL, value=quantity)
+    products = DBConnection().get_products_with_value(quantity)
+    DBConnection().db_disconnect()
+    if len(products) > 1:
+        product_id = random.randrange(0, len(products))
+        product = products[product_id][0]
+    else:
+        product = products[0][0]
+    api_request = ApiRequests(api_token)
+    if api_request.add_product_to_cart(product_id=product, quantity="1")[
+            'success'] == "Success: You have modified your shopping cart!":
+        cart = api_request.check_product_cart()
+        cart_id = cart['products'][0]['cart_id']
+        assert cart['error']['stock']
+        assert cart['products'][0]['product_id'] == str(product)
+        assert cart['products'][0]['quantity'] == '1'
+    else:
+        raise AssertionError ("Product haven't been added to cart")
+
+    delete_product_cart(api_requests=api_request, cart_id=cart_id)

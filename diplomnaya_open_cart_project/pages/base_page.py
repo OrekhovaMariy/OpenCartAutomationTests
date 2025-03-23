@@ -18,34 +18,34 @@ class BasePage:
 
     @allure.step("получение элемента")
     def get_element(self, locator, timeout=3):
-        self.logger.info("%s: Get element: %s" % (self.class_name, locator))
+        # self.logger.info("%s: Get element: %s" % (self.class_name, locator))
         return WebDriverWait(self.browser, timeout).until(EC.visibility_of_element_located(locator))
 
     @allure.step("получение элементов")
     def get_elements(self, locator, timeout=3):
-        self.logger.info("%s: Get elements: %s" % (self.class_name, locator))
+        # self.logger.info("%s: Get elements: %s" % (self.class_name, locator))
         return WebDriverWait(self.browser, timeout).until(EC.visibility_of_all_elements_located(locator))
 
     @allure.step("клик по элементу")
-    def click(self, locator: tuple):
-        self.logger.info("%s: Clicking element: %s" % (self.class_name, locator))
-        ActionChains(self.browser).move_to_element(self.get_element(locator)).pause(0.3).click().perform()
+    def click(self, locator: tuple, timeout=3):
+        # self.logger.info("%s: Clicking element: %s" % (self.class_name, locator))
+        ActionChains(self.browser).move_to_element(self.get_element(locator, timeout)).pause(0.5).click().perform()
         return self
 
     @allure.step("введение данных полностью")
-    def input_value(self, locator: tuple, text: str):
-        self.logger.info("%s: Input value %s into %s" % (self.class_name, text, locator))
-        self.get_element(locator).click()
-        self.get_element(locator).clear()
-        self.get_element(locator).send_keys(text)
+    def input_value(self, locator: tuple, text: str, timeout=5):
+        # self.logger.info("%s: Input value %s into %s" % (self.class_name, text, locator))
+        self.get_element(locator, timeout).click()
+        self.get_element(locator, timeout).clear()
+        self.get_element(locator, timeout).send_keys(text)
 
     @allure.step("введение данных посимвольно")
-    def input_value_by_symbol(self, locator: tuple, text: str):
-        self.logger.info("%s: Input value %s by symbol into %s" % (self.class_name, text, locator))
-        self.get_element(locator).click()
-        self.get_element(locator).clear()
+    def input_value_by_symbol(self, locator: tuple, text: str, timeout=3):
+        # self.logger.info("%s: Input value %s by symbol into %s" % (self.class_name, text, locator))
+        self.get_element(locator, timeout).click()
+        self.get_element(locator, timeout).clear()
         for l in text:
-            self.get_element(locator).send_keys(l)
+            self.get_element(locator, timeout).send_keys(l)
 
     @allure.step("сравнение фактического значения {result} с ожидаемым {plan}")
     def compare_result(self, result, plan):
