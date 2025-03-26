@@ -1,7 +1,6 @@
 import allure
 import requests
 import pytest
-import time
 
 from diplomnaya_open_cart_project.pages.locators import AdministrationPageLocator, ProductPageLocator
 from diplomnaya_open_cart_project.tests.precondition_postcondition_1 import login_as_admin
@@ -27,7 +26,7 @@ def add_new_product(request, browser):
             .input_value(AdministrationPageLocator.ADMIN_SEO_KEYWORD, AdministrationPageData.SEO)
         admin_page.click(AdministrationPageLocator.ADMIN_BTN_SAVE_PRODUCT)
         admin_page.get_element(ProductPageLocator.ALERT_PRODUCT_MODIFIED)
-        admin_page.browser.logger.info("New product was added")
+        admin_page.browser.logger.debug("New product was added")
 
     def fin():
         admin_page_fin = login_as_admin(browser)
@@ -42,7 +41,7 @@ def add_new_product(request, browser):
         admin_page_fin.click(AdministrationPageLocator.ADMIN_BTN_DELETE_PRODUCT)
         admin_page_fin.browser.switch_to.alert.accept()
         admin_page_fin.get_element(ProductPageLocator.ALERT_PRODUCT_MODIFIED)
-        admin_page_fin.browser.logger.info("Product was deleted")
+        admin_page_fin.browser.logger.debug("Product was deleted")
 
     request.addfinalizer(fin)
     return admin_page

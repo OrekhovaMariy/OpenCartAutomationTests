@@ -1,6 +1,5 @@
 import mysql.connector as mariadb
 import logging
-import requests
 from mysql.connector import Error
 
 from diplomnaya_open_cart_project.test_data.tests_data import DataBaseRequests
@@ -31,7 +30,7 @@ class DBConnection:
                 self.cursor.execute(DataBaseRequests.INSERT_IP)
                 self.connection.commit()
             else:
-                self.logger.info(f'IP in system')
+                self.logger.debug(f'IP in system')
         except Exception as e:
             self.logger.error(f'Error processing request: {e}', exc_info=True)
 
@@ -41,6 +40,7 @@ class DBConnection:
         try:
             self.cursor.execute(f"{DataBaseRequests.DELETE_CUSTOMER_BY_EMAIL}'{customer}'")
             self.connection.commit()
+            self.logger.debug(f'Customer with email = {customer} deleted')
         except Exception as e:
             self.logger.error(f'Error processing request: {e}', exc_info=True)
 
@@ -50,7 +50,7 @@ class DBConnection:
         try:
             self.cursor.execute(DataBaseRequests.GET_API_KEY)
             result = self.cursor.fetchone()
-            self.logger.info(f'Api token = {result}')
+            self.logger.debug(f'Api token = {result}')
             return result
         except Exception as e:
             self.logger.error(f'Error processing request: {e}', exc_info=True)
@@ -61,7 +61,7 @@ class DBConnection:
         try:
             self.cursor.execute(f"{DataBaseRequests.PRODUCTS_WITH_VALUE}'{value}'")
             result = self.cursor.fetchall()
-            self.logger.info(f'{len(result)} Products got')
+            self.logger.debug(f'{len(result)} Products got')
             return result
         except Exception as e:
             self.logger.error(f'Error processing request: {e}', exc_info=True)
@@ -72,7 +72,7 @@ class DBConnection:
         try:
             self.cursor.execute(f"{DataBaseRequests.PRODUCTS_VALUE_MORE_THAN}'{value}'")
             result = self.cursor.fetchall()
-            self.logger.info(f'{len(result)} Products got')
+            self.logger.debug(f'{len(result)} Products got')
             return result
         except Exception as e:
             self.logger.error(f'Error processing request: {e}', exc_info=True)
@@ -83,6 +83,6 @@ class DBConnection:
         try:
             self.cursor.execute(f"{DataBaseRequests.SET_PRODUCT_VALUE_1}'{value}'{DataBaseRequests.SET_PRODUCT_VALUE_2}'{product_model}'")
             self.connection.commit()
-            self.logger.info(f'Product value={value} was set')
+            self.logger.debug(f'Product value={value} was set')
         except Exception as e:
             self.logger.error(f'Error processing request: {e}', exc_info=True)

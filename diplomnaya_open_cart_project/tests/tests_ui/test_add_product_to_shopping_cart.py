@@ -12,6 +12,8 @@ from diplomnaya_open_cart_project.tests.precondition_postcondition_1 import regi
 from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
 
 
+@allure.feature('UI тесты')
+@allure.story('Проверка работы корзины')
 @allure.title('Проверка товаров в корзине')
 def test_add_product_to_shopping_cart(browser, registration_new_customer, add_new_product):
     login_page = LoginPage(browser)
@@ -49,9 +51,9 @@ def test_add_product_to_shopping_cart(browser, registration_new_customer, add_ne
                                    product_name_in_header_cart=ShoppingCartLocator.PRODUCT_IN_HEADER_SHOPPING_CART,
                                    product_value_in_header_cart=ShoppingCartLocator.PRODUCT_VALUE_IN_HEADER_SHOPPING_CART,
                                    product_value=2)
-    main_page.logout(my_account=MainPageLocator.MY_ACCOUNT_BUTTON,
-                     logout_btn=MainPageLocator.LOGOUT_BUTTON,
-                     logout_page=MainPageLocator.LOGOUT_PAGE)
+    login_page.logout(my_account=LoginPageLocator.MY_ACCOUNT_BUTTON,
+                     logout_btn=LoginPageLocator.LOGOUT_BUTTON,
+                     logout_page=LoginPageLocator.LOGOUT_PAGE)
     shopping_cart_page.click(ProductPageLocator.SHOPPING_CART_BUTTON)
     shopping_cart_page.get_element(ShoppingCartLocator.EMPTY_SHOPPING_CART)
     login_page.open(LOGIN_URL)

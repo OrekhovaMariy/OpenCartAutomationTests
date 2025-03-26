@@ -1,19 +1,58 @@
 import allure
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
-from diplomnaya_open_cart_project.pages.base_page import BasePage
+from diplomnaya_open_cart_project.pages.base_page import BasePage, make_screenshot
 
 
 class CustomersPage(BasePage):
-    @allure.step("удаление пользователя")
-    def select_customer(self, customer, customers, email_input, email, btn_filter, email_body):
-        self.logger.info("Selecting customer")
-        WebDriverWait(self.browser, 3).until(EC.element_to_be_clickable(customer)).click()
-        WebDriverWait(self.browser, 3).until(EC.element_to_be_clickable(customers)).click()
-        self.input_value(email_input, email)
-        self.click(btn_filter)
-        if self.get_element(email_body).text == email:
+    @allure.step("открытие страницы пользователей")
+    def open(self, path=""):
+        self._open(self.browser.url + path)
+
+    @allure.step("открытие страницы с пользователями в админке")
+    def open_admin_customer_page(self, menu_catalog_locator, menu_customer_locator):
+        self.logger.info("Opening admin customer page")
+        try:
+            self.click(menu_catalog_locator)
+            self.click(menu_customer_locator)
+            self.logger.debug("Admin customer page opened")
             return self
-        else:
-            raise ValueError
+        except TimeoutError:
+            make_screenshot(self.browser, self.__name__, "Admin customer page not open")
+
+    @allure.step("поиск пользователя в админке")
+    def find_customer(self, filter_email_input, email, filter_btn, email_fild):
+        self.logger.info("Searching customer")
+        try:
+            self.input_value(filter_email_input, email)
+            self.click(filter_btn)
+            email_locator = (email_fild[0], f"{email_fild[1]}'{email}']")
+            self.get_element(email_locator, 10)
+            self.logger.debug("Customer was find in admin page")
+            return self
+        except TimeoutError:
+            make_screenshot(self.browser, self.__name__, "Customer was not find in admin page")
+
+    @allure.step("изменить email пользователя в админке")
+    def change_email_customer(self, email_input, new_email, save_btn, success_alert):
+        self.logger.info("Сhange email customer")
+        try:
+            self.input_value(email_input, new_email)
+            self.click(save_btn)
+            self.get_element(success_alert, 10)
+            self.logger.debug(f"Customer email changed to {new_email}")
+            return self
+        except TimeoutError:
+            make_screenshot(self.browser, self.__name__, "Customer email was not change")
+
+    @allure.step("изменить password пользователя в админке")
+    def change_password_customer(self, password_input, confirm_password_input, new_password, save_btn, success_alert):
+        self.logger.info("Сhange password of customer")
+        try:
+            self.input_value(password_input, new_password)
+            self.input_value(confirm_password_input, new_password)
+            self.click(save_btn)
+            self.get_element(success_alert, 10)
+            self.logger.debug(f"Customer password changed to {new_password}")
+            return self
+        except TimeoutError:
+            make_screenshot(self.browser, self.__name__, "Customer password was not change")

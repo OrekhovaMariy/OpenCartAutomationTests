@@ -1,9 +1,6 @@
 from selenium.webdriver.common.by import By
 
 
-
-
-
 class AdministrationPageLocator:
     USER_NAME = (By.CSS_SELECTOR, "#input-username")
     USER_PASSWORD = (By.NAME, "password")
@@ -11,7 +8,9 @@ class AdministrationPageLocator:
     ADMIN_LOGOUT = (By.XPATH, "//span[text()='Logout']")
     ADMIN_DASHBOARD = (By.XPATH, "//*[@id='content'] //*[text()='Dashboard']")
     ADMIN_CATALOG = (By.XPATH, "//*[@id='menu-catalog'] //*[text()=' Catalog']")
+    ADMIN_CUSTOMER = (By.XPATH, "//*[@id='menu-customer'] //*[text()=' Customers']")
     ADMIN_PRODUCTS = (By.XPATH, "//*[@id='collapse-1'] //*[text()='Products']")
+    ADMIN_CUSTOMERS = (By.XPATH, "//*[@id='collapse-5'] //*[text()='Customers']")
     ADMIN_BTN_ADD_PRODUCT = (By.XPATH, "//a[@title='Add New']")
     ADMIN_BTN_DELETE_PRODUCT = (By.XPATH, "//button[@title='Delete']")
     ADMIN_FIND_PRODUCT_BY_NAME = (By.XPATH, "//input[@placeholder='Product Name']")
@@ -40,6 +39,7 @@ class AdministrationPageLocator:
 
 
 class RegistrationPageLocator:
+    ALERT_WARNING = (By.XPATH, "//dirv[text()=' Warning: E-Mail Address is already registered! ']")
     REGISTRATION_FIRST_NAME_INPUT = (By.CSS_SELECTOR, "input[name=firstname]")
     REGISTRATION_LAST_NAME_INPUT = (By.XPATH, "//input[@name='lastname']")
     REGISTRATION_MAIL_INPUT = (By.XPATH, "//input[@name='email']")
@@ -50,6 +50,7 @@ class RegistrationPageLocator:
 
 
 class CustomerPageLocator:
+    ALERT_CUSTOMER_MODIFIED = (By.XPATH, "//div[text()=' Success: You have modified customers! ']")
     CUSTOMER = (By.XPATH, "//li[@id='menu-system']")
     CUSTOMERS = (By.XPATH, "//ul[@id='collapse-5'] //*[text()='Customers']")
     EMAIL_INPUT = (By.XPATH, "//input[@id='input-email']")
@@ -57,14 +58,26 @@ class CustomerPageLocator:
     EMAIL_BODY = (By.XPATH, "//tbody/tr/td[3]")
     CHECK_BOX_CUSTOMER = (By.XPATH, "//input[@name='selected[]']")
     BUTTON_DELETE = (By.XPATH, "//button[@data-bs-original-title='Delete']")
+    FILTER_EMAIL_INPUT = (By.XPATH, "//input[@id='input-email']")
+    FILTER_BUTTON = (By.XPATH, "//button[@id='button-filter']")
+    EMAIL_FILD = (By.XPATH, "//tbody/tr/td[text()=")
+    EDIT_CUSTOMER_BUTTON = (By.XPATH, "//form[@id='form-customer']/..//tr/td/div/a")
+    EDIT_FORM_EMAIL_INPUT = (By.XPATH, "//input[@id='input-email']")
+    SAVE_CUSTOMER_EDITION_BUTTON = (By.XPATH, "//button[@title='Save']")
+    EDIT_FORM_PASSWORD_INPUT = (By.XPATH, "//input[@id='input-password']")
+    EDIT_FORM_CONFIRM_INPUT = (By.XPATH, "//input[@id='input-confirm']")
 
 
 class LoginPageLocator:
+    ALERT_WARNING = (By.XPATH, "//dirv[text()=' Warning: No match for E-Mail Address and/or Password. ']")
     LOGIN_PAGE = (By.XPATH, "//form/h2[text()='Returning Customer']")
     LOGIN_USER_EMAIL_INPUT = (By.XPATH, "//input[@id='input-email']")
     LOGIN_USER_PASSWORD_INPUT = (By.XPATH, "//input[@id='input-password']")
     LOGIN_BUTTON = (By.XPATH, "//button[text()='Login']")
     LOGIN_MY_ACCOUNT = (By.XPATH, "//div/h2[text()='My Account']")
+    MY_ACCOUNT_BUTTON = (By.XPATH, "//span[text()='My Account']")
+    LOGOUT_BUTTON = (By.XPATH, "//li/a[text()='Logout']")
+    LOGOUT_PAGE = (By.XPATH, "//div/h1[text()='Account Logout']")
 
 
 class MainPageLocator:
@@ -73,9 +86,6 @@ class MainPageLocator:
     SEARCH_PRODUCT_RESULT = (By.XPATH, "//a[text()=")
     WISH_LIST_WITH_1_PRODUCT_BUTTON = (By.XPATH, "//span[text()='Wish List (1)']")
     WISH_LIST_BUTTON = (By.XPATH, "//*[@id='wishlist-total']/span")
-    MY_ACCOUNT_BUTTON = (By.XPATH, "//span[text()='My Account']")
-    LOGOUT_BUTTON = (By.XPATH, "//li/a[text()='Logout']")
-    LOGOUT_PAGE = (By.XPATH, "//div/h1[text()='Account Logout']")
 
 
 class ProductPageLocator:

@@ -1,5 +1,5 @@
 import allure
-from diplomnaya_open_cart_project.pages.base_page import BasePage
+from diplomnaya_open_cart_project.pages.base_page import BasePage, make_screenshot
 
 
 class WishListPage(BasePage):
@@ -10,15 +10,22 @@ class WishListPage(BasePage):
     @allure.step("проверка товара в избранном")
     def check_product_in_wish_list(self, product_name, product_in_wish_list):
         self.logger.info("Check product in wish list")
-        product_locator = (product_in_wish_list[0], f"{product_in_wish_list[1]}'{product_name}']")
-        self.get_element(product_locator)
-        return self
+        try:
+            product_locator = (product_in_wish_list[0], f"{product_in_wish_list[1]}'{product_name}']")
+            self.get_element(product_locator)
+            self.logger.debug(f"Product in wish list was checked ")
+            return self
+        except TimeoutError:
+            make_screenshot(self.browser, self.__name__, "Product not check in wish list")
 
     @allure.step("удаление товара из избранного")
     def delete_product_from_wish_list(self, delete_product_from_wish_list, alert_success_delete, empty_wish_list):
         self.logger.info("Deleting product from wish list")
-        self.click(delete_product_from_wish_list)
-        self.get_element(alert_success_delete)
-        self.get_element(empty_wish_list)
-        self.logger.info("Delete product from wish list was success")
-        return self
+        try:
+            self.click(delete_product_from_wish_list)
+            self.get_element(alert_success_delete)
+            self.get_element(empty_wish_list)
+            self.logger.info("Delete product from wish list was success")
+            return self
+        except TimeoutError:
+            make_screenshot(self.browser, self.__name__, "Product not delete from wish list")

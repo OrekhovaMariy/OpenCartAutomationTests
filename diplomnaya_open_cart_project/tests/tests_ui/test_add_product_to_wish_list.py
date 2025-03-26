@@ -12,6 +12,8 @@ from diplomnaya_open_cart_project.tests.precondition_postcondition_1 import regi
 from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
 
 
+@allure.feature('UI тесты')
+@allure.story('Проверка избранных товаров')
 @allure.title('Проверка избранных товаров')
 def test_add_product_to_wish_list(browser, registration_new_customer, add_new_product):
     login_page = LoginPage(browser)
@@ -37,11 +39,16 @@ def test_add_product_to_wish_list(browser, registration_new_customer, add_new_pr
     wish_list = WishListPage(browser)
     wish_list.check_product_in_wish_list(product_name=AdministrationPageData.PRODUCT_NAME,
                                          product_in_wish_list=WishListPageLocator.PRODUCT_IN_WISH_LIST)
-    main_page.logout(my_account=MainPageLocator.MY_ACCOUNT_BUTTON,
-                     logout_btn=MainPageLocator.LOGOUT_BUTTON,
-                     logout_page=MainPageLocator.LOGOUT_PAGE)
+    login_page.logout(my_account=LoginPageLocator.MY_ACCOUNT_BUTTON,
+                     logout_btn=LoginPageLocator.LOGOUT_BUTTON,
+                     logout_page=LoginPageLocator.LOGOUT_PAGE)
     main_page.click(MainPageLocator.WISH_LIST_WITH_1_PRODUCT_BUTTON)
     if main_page.browser.current_url != BASE_URL + LOGIN_URL:
+        allure.attach(
+            body=main_page.browser.get_screenshot_as_png(),
+            name="screenshot_image",
+            attachment_type=allure.attachment_type.PNG
+        )
         raise ValueError
     else:
         login_page.logining_in_account(mail_input=LoginPageLocator.LOGIN_USER_EMAIL_INPUT,
@@ -50,10 +57,10 @@ def test_add_product_to_wish_list(browser, registration_new_customer, add_new_pr
                                        password=registration_new_customer["password"],
                                        login_btn=LoginPageLocator.LOGIN_BUTTON,
                                        my_account=WishListPageLocator.MY_WISH_LIST)
-    wish_list.check_product_in_wish_list(product_name=AdministrationPageData.PRODUCT_NAME,
-                                         product_in_wish_list=WishListPageLocator.PRODUCT_IN_WISH_LIST)
-    wish_list.delete_product_from_wish_list(delete_product_from_wish_list=WishListPageLocator.DELETE_PRODUCT_FROM_WISH_LIST,
-                                            alert_success_delete=WishListPageLocator.ALERT_DELETE_PRODUCT_FROM_WISH_LIST,
-                                            empty_wish_list=WishListPageLocator.EMPTY_WISH_LIST)
-    wish_list.browser.refresh()
-    assert wish_list.get_element(MainPageLocator.WISH_LIST_BUTTON).text == 'Wish List (0)'
+        wish_list.check_product_in_wish_list(product_name=AdministrationPageData.PRODUCT_NAME,
+                                             product_in_wish_list=WishListPageLocator.PRODUCT_IN_WISH_LIST)
+        wish_list.delete_product_from_wish_list(delete_product_from_wish_list=WishListPageLocator.DELETE_PRODUCT_FROM_WISH_LIST,
+                                                alert_success_delete=WishListPageLocator.ALERT_DELETE_PRODUCT_FROM_WISH_LIST,
+                                                empty_wish_list=WishListPageLocator.EMPTY_WISH_LIST)
+        wish_list.browser.refresh()
+        assert wish_list.get_element(MainPageLocator.WISH_LIST_BUTTON).text == 'Wish List (0)'

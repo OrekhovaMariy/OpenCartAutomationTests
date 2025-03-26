@@ -1,6 +1,7 @@
+from weakref import finalize
+
 import allure
 import random
-import pytest
 
 from diplomnaya_open_cart_project.tests.precondition_postcondition_3 import get_api_token, delete_product_cart
 from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
@@ -9,6 +10,8 @@ from diplomnaya_open_cart_project.rest_api.api_requests import ApiRequests
 from diplomnaya_open_cart_project.db_connection.db_class import DBConnection
 
 
+@allure.feature('АПИ тесты')
+@allure.story('Проверка работы корзины')
 @allure.title('Проверка отображения товара в корзине, количество которого равно 0')
 def test_check_adding_product_0(browser, add_new_product, quantity=0):
     api_token = get_api_token(browser)
@@ -31,4 +34,4 @@ def test_check_adding_product_0(browser, add_new_product, quantity=0):
     else:
         raise AssertionError ("Product haven't been added to cart")
 
-    delete_product_cart(api_requests=api_request, cart_id=cart_id)
+    finalize(browser, delete_product_cart, api_requests=api_request, cart_id=cart_id)

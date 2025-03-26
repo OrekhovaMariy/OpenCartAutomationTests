@@ -1,7 +1,5 @@
 import allure
 import pytest
-import time
-import logging
 import requests
 
 from diplomnaya_open_cart_project.pages.administration_page import AdministrationPage
@@ -21,18 +19,10 @@ def login_as_admin(browser):
     admin_page.input_value_by_symbol(AdministrationPageLocator.USER_NAME, AdministrationPageData.LOGIN)
     admin_page.input_value_by_symbol(AdministrationPageLocator.USER_PASSWORD, AdministrationPageData.PASSWORD)
     admin_page.click(AdministrationPageLocator.ADMIN_SUBMIT_BTN)
+    admin_page.get_element(AdministrationPageLocator.ADMIN_DASHBOARD, timeout=5)
+    admin_page.browser.logger.debug("Logining in admin_page success")
     return admin_page
 
-# @allure.step("выход из аккаунта админа")
-# def logout_admin(browser):
-#     admin_page = AdministrationPage(browser)
-#     admin_page.logger.info(
-#         "Logout from admin_page with username = %s, password = %s" % (AdministrationPageData.LOGIN,
-#                                                                       AdministrationPageData.PASSWORD))
-#     admin_page.open(AdministrationPageData.ADMIN_URL)
-#     if admin_page.get_element(AdministrationPageLocator.ADMIN_LOGOUT):
-#         admin_page.click(AdministrationPageLocator.ADMIN_LOGOUT)
-#         assert admin_page.get_element(AdministrationPageLocator.USER_NAME)
 
 @allure.step("создание нового пользователя")
 @pytest.fixture
@@ -52,7 +42,7 @@ def registration_new_customer(request, browser):
     reg_page.click(RegistrationPageLocator.REGISTRATION_AGREE_CHECKBOX)
     reg_page.click(RegistrationPageLocator.REGISTRATION_SUBMIT_BTN)
     reg_page.get_element(RegistrationPageLocator.REGISTRATION_SUCCESS_ADDING)
-    reg_page.logger.info(f"Customer with email={reg_data.email} was created")
+    reg_page.logger.debug(f"Customer with email={reg_data.email} was created")
 
     def fin():
         db_connection = DBConnection()
@@ -60,4 +50,8 @@ def registration_new_customer(request, browser):
         db_connection.db_disconnect()
 
     request.addfinalizer(fin)
-    return {"reg_page": reg_page, "email": reg_data.email, "password": reg_data.PASSWORD}
+    return {"reg_page": reg_page,
+            "email": reg_data.email,
+            "password": reg_data.PASSWORD,
+            "first_name": reg_data.first_name,
+            "last_name": reg_data.last_name}
