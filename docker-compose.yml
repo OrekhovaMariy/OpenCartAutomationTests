@@ -32,10 +32,22 @@ services:
       - 'opencart_storage_data:/bitnami/opencart_storage'
     depends_on:
       - mariadb
+  diplomnaya_open_cart_project:
+    build:
+      context: diplomnaya_open_cart_project
+      dockerfile: Dockerfile
+    command: pytest -v --browser --log_level --url http://opencart:8080
+    depends_on:
+      - mariadb
+      - opencart
+    volumes:
+      - 'diplomnaya_open_cart_project:/test_data'
 volumes:
   mariadb_data:
     driver: local
   opencart_data:
     driver: local
   opencart_storage_data:
+    driver: local
+  diplomnaya_open_cart_project:
     driver: local

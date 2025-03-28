@@ -1,0 +1,2 @@
+[32mINFO    [0m test_add_product_to_shopping_cart:conftest.py:47 ===> Test test_add_product_to_shopping_cart started at 2025-03-28 01:50:54.700852
+[32mINFO    [0m test_add_product_to_shopping_cart:conftest.py:81 ===> Test test_add_product_to_shopping_cart finished at 2025-03-28 01:50:56.654016

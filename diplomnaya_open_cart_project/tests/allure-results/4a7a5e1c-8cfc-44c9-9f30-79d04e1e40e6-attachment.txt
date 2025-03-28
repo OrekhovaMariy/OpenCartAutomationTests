@@ -1,0 +1,2 @@
+[32mINFO    [0m test_check_adding_product_more_than_1:conftest.py:47 ===> Test test_check_adding_product_more_than_1 started at 2025-03-28 01:50:52.989554
+[32mINFO    [0m test_check_adding_product_more_than_1:conftest.py:81 ===> Test test_check_adding_product_more_than_1 finished at 2025-03-28 01:50:54.696437
