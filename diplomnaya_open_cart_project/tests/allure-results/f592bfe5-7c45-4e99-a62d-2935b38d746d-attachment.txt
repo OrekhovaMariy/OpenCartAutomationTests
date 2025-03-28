@@ -1,2 +1,0 @@
-[32mINFO    [0m test_check_adding_product_0:conftest.py:47 ===> Test test_check_adding_product_0 started at 2025-03-28 01:50:49.239064
-[32mINFO    [0m test_check_adding_product_0:conftest.py:81 ===> Test test_check_adding_product_0 finished at 2025-03-28 01:50:51.202438
