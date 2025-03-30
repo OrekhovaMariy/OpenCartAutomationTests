@@ -89,3 +89,9 @@ def test_change_customer(browser, registration_new_customer):
     reg_page.click(RegistrationPageLocator.REGISTRATION_AGREE_CHECKBOX)
     reg_page.click(RegistrationPageLocator.REGISTRATION_SUBMIT_BTN)
     assert reg_page.get_element(RegistrationPageLocator.ALERT_WARNING)
+    browser.switch_to.window(browser.window_handles[1])
+    browser.refresh()
+    customer_page.change_email_customer(email_input=CustomerPageLocator.EDIT_FORM_EMAIL_INPUT,
+                                        new_email=registration_new_customer["email"],
+                                        save_btn=CustomerPageLocator.SAVE_CUSTOMER_EDITION_BUTTON,
+                                        success_alert=CustomerPageLocator.ALERT_CUSTOMER_MODIFIED)

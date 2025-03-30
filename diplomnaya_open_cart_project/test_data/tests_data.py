@@ -2,7 +2,7 @@ import random
 from faker import Faker
 
 
-BASE_URL = "http://172.17.0.1"
+BASE_URL = "http://172.22.34.61"
 ID_SESSION_URL = BASE_URL + "/index.php?route=api/account/login"
 ADD_PRODUCT_TO_CART_URL = BASE_URL + "/index.php?route=api/sale/cart.add&api_token="
 GET_PRODUCT_CART_URL = BASE_URL + "/index.php?route=api/sale/cart&api_token="

@@ -7,7 +7,7 @@ from diplomnaya_open_cart_project.test_data.tests_data import DataBaseRequests
 
 class DBConnection:
     INFO_DB = {"database": "bitnami_opencart", "user": "bn_opencart",
-                "host": "localhost", "port": "3306", "collation": "utf8mb4_unicode_ci"}
+                "host": "172.22.34.61", "port": "3306", "collation": "utf8mb4_unicode_ci"}
     def __init__(self):
         """Подключение к БД"""
         self.connection = mariadb.connect(**self.INFO_DB)
