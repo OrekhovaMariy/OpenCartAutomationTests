@@ -1,6 +1,5 @@
 import datetime
 import os
-from email.policy import default
 
 import allure
 import pytest
@@ -17,7 +16,7 @@ from diplomnaya_open_cart_project.test_data.tests_data import BASE_URL
 def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
     parser.addoption("--url", action="store", default=BASE_URL)
-    parser.addoption("--executor", "-U", action="store", default="127.0.0.1")
+    parser.addoption("--executor", "-U", action="store", default="172.17.0.1")
     parser.addoption("--vnc", action="store_true", default=True)
     parser.addoption("--log_level", action="store", default="INFO")
     parser.addoption("--bv")
