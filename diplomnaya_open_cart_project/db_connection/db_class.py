@@ -20,14 +20,14 @@ class DBConnection:
         self.connection.close()
         self.logger.info(f'Data base disconnected')
 
-    def check_ip_in_system(self):
+    def check_ip_in_system(self, api_ip):
         """Проверка наличия ip в системе"""
         self.logger.info(f'Checking ip in system')
         try:
             self.cursor.execute(DataBaseRequests.CHECKING_IP_BY_SELECT)
             if not self.cursor.fetchone():
                 self.logger.info(f'IP absent. Insert IP')
-                self.cursor.execute(DataBaseRequests.INSERT_IP)
+                self.cursor.execute(f"{DataBaseRequests.INSERT_IP}'{api_ip}')")
                 self.connection.commit()
             else:
                 self.logger.debug(f'IP in system')

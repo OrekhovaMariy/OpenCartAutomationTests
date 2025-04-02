@@ -1,5 +1,6 @@
 import datetime
 import os
+from email.policy import default
 
 import allure
 import pytest
@@ -15,10 +16,11 @@ from diplomnaya_open_cart_project.test_data.tests_data import BASE_URL
 
 def pytest_addoption(parser):
     parser.addoption("--browser", "-B", action="store", default="chrome")
-    parser.addoption("--url", action="store", default=BASE_URL)
-    parser.addoption("--executor", "-U", action="store", default="172.22.34.61")
+    parser.addoption("--url", "-U", action="store", default=BASE_URL)
+    parser.addoption("--executor", "-E", action="store", default="172.22.34.61")
     parser.addoption("--vnc", action="store_true", default=True)
     parser.addoption("--log_level", action="store", default="DEBUG")
+    parser.addoption("--api_ip", default="172.19.0.1")
     parser.addoption("--bv")
 
 
@@ -30,6 +32,7 @@ def browser(request):
     vnc = request.config.getoption("--vnc")
     log_level = request.config.getoption("--log_level")
     version = request.config.getoption("--bv")
+    api_ip = request.config.getoption("--api_ip")
 
     executor_url = f"http://{executor}:4444/wd/hub"
 
@@ -72,7 +75,10 @@ def browser(request):
     driver.log_level = log_level
     driver.logger = logger
     driver.test_name = request.node.name
+    driver.api_ip = api_ip
 
+    driver.get(url)
+    driver.url = url
     driver.maximize_window()
 
     def fin():
@@ -80,8 +86,5 @@ def browser(request):
         logger.info("===> Test %s finished at %s" % (request.node.name, datetime.datetime.now()))
 
     request.addfinalizer(fin)
-
-    driver.get(url)
-    driver.url = url
 
     return driver

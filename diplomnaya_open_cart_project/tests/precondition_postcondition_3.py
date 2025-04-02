@@ -10,9 +10,8 @@ from diplomnaya_open_cart_project.tests.precondition_postcondition_1 import logi
 def get_api_token(browser):
     logger = logging.getLogger(__name__)
     logger.info("Getting api_token")
-    login_as_admin(browser)
     db_connection = DBConnection()
-    db_connection.check_ip_in_system()
+    db_connection.check_ip_in_system(browser.api_ip)
     result = db_connection.get_api_token()
     browser.logger.info("%s: Data base disconnecting" % (get_api_token.__name__))
     db_connection.db_disconnect()

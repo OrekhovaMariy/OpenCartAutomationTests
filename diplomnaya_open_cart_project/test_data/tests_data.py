@@ -24,7 +24,7 @@ class AdministrationPageData:
 
 class DataBaseRequests:
     CHECKING_IP_BY_SELECT = "SELECT ip FROM bitnami_opencart.oc_api_ip"
-    INSERT_IP = "INSERT INTO bitnami_opencart.oc_api_ip(api_ip_id, api_id, ip) VALUES(1, 1, '172.19.0.1')"
+    INSERT_IP = "INSERT INTO bitnami_opencart.oc_api_ip(api_ip_id, api_id, ip) VALUES(1, 1, "
     GET_API_KEY = f"SELECT oc_api.`key` FROM bitnami_opencart.oc_api WHERE username = '{DEFAULT_USER}'"
     PRODUCTS_WITH_VALUE = ("SELECT prod.product_id FROM bitnami_opencart.oc_product as prod LEFT JOIN "
                         "bitnami_opencart.oc_product_option opo ON prod.product_id = opo.product_id "
