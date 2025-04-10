@@ -7,7 +7,6 @@ from diplomnaya_open_cart_project.pages.shopping_cart_page import ShoppingCartPa
 from diplomnaya_open_cart_project.pages.locators import (LoginPageLocator, MainPageLocator, ProductPageLocator,
                                                          ShoppingCartLocator)
 from diplomnaya_open_cart_project.test_data.tests_data import LOGIN_URL, MAIN_URL
-from diplomnaya_open_cart_project.test_data.tests_data import AdministrationPageData
 from diplomnaya_open_cart_project.tests.precondition_postcondition_1 import registration_new_customer
 from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
 
@@ -26,16 +25,16 @@ def test_add_product_to_shopping_cart(browser, registration_new_customer, add_ne
     main_page = MainPage(browser)
     main_page.open(MAIN_URL)
     main_page.search_product(search_input=MainPageLocator.MAIN_SEARCH_INPUT,
-                             product_name=AdministrationPageData.PRODUCT_NAME,
+                             product_name=add_new_product["product_data"].product_name,
                              search_btn=MainPageLocator.MAIN_SEARCH_BUTTON,
                              search_result=MainPageLocator.SEARCH_PRODUCT_RESULT)
     product_page = ProductPage(browser)
     product_page.add_product_to_shopping_cart(product_cart=ProductPageLocator.PRODUCT_CART,
-                                              product_name=AdministrationPageData.PRODUCT_NAME,
+                                              product_name=add_new_product["product_data"].product_name,
                                               add_to_shopping_cart_btn=ProductPageLocator.ADD_TO_CART,
                                               add_to_shopping_cart_alert=ProductPageLocator.ALERT_PRODUCT_SUCCESS_ADDED)
     product_page.check_header_cart(header_cart_btn=ProductPageLocator.HEADER_CART_BUTTON,
-                                   product_name=AdministrationPageData.PRODUCT_NAME,
+                                   product_name=add_new_product["product_data"].product_name,
                                    product_name_in_header_cart=ShoppingCartLocator.PRODUCT_IN_HEADER_SHOPPING_CART,
                                    product_value_in_header_cart=ShoppingCartLocator.PRODUCT_VALUE_IN_HEADER_SHOPPING_CART,
                                    product_value=1)
@@ -47,7 +46,7 @@ def test_add_product_to_shopping_cart(browser, registration_new_customer, add_ne
                                                                 alert_modified=ShoppingCartLocator.ALERT_PRODUCT_SUCCESS_MODIFIED,
                                                                 update_btn=ShoppingCartLocator.UPDATE_BUTTON)
     product_page.check_header_cart(header_cart_btn=ProductPageLocator.HEADER_CART_BUTTON,
-                                   product_name=AdministrationPageData.PRODUCT_NAME,
+                                   product_name=add_new_product["product_data"].product_name,
                                    product_name_in_header_cart=ShoppingCartLocator.PRODUCT_IN_HEADER_SHOPPING_CART,
                                    product_value_in_header_cart=ShoppingCartLocator.PRODUCT_VALUE_IN_HEADER_SHOPPING_CART,
                                    product_value=2)

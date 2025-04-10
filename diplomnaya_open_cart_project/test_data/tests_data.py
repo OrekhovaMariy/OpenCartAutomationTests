@@ -2,7 +2,7 @@ import random
 from faker import Faker
 
 
-BASE_URL = "http://172.22.34.61"
+BASE_URL = "http://172.25.140.140"
 ID_SESSION_URL = BASE_URL + "/index.php?route=api/account/login"
 ADD_PRODUCT_TO_CART_URL = BASE_URL + "/index.php?route=api/sale/cart.add&api_token="
 GET_PRODUCT_CART_URL = BASE_URL + "/index.php?route=api/sale/cart&api_token="
@@ -17,9 +17,6 @@ class AdministrationPageData:
     ADMIN_URL = "/administration"
     LOGIN = "user"
     PASSWORD = "bitnami"
-    PRODUCT_NAME = "Smartphone"
-    MODEL = "u-1125"
-    SEO = "smartphone_u_1125"
 
 
 class DataBaseRequests:

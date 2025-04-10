@@ -9,7 +9,7 @@ class LoginPage(BasePage):
 
     @allure.step("заполнение формы авторизации")
     def logining_in_account(self, mail_input, password_input, email, password, login_btn, my_account):
-        self.logger.info("Logining in account")
+        self.logger.info(f"Logining in account with email = %s" % email)
         try:
             self.input_value(mail_input, email)
             self.input_value(password_input, password)

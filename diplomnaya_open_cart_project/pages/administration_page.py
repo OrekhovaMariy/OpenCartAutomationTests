@@ -21,7 +21,7 @@ class AdministrationPage(BasePage):
     @allure.step("выбор товара для удаления")
     def select_product_for_delete(self, menu_catalog_locator, menu_product_locator, product_name_locator, filter_btn,
                                   check_box_locator, product_name):
-        self.logger.info("Selecting product for delete")
+        self.logger.info(f"Selecting product with product_name=%s for delete" % product_name)
         try:
             self.open_admin_product_page(menu_catalog_locator, menu_product_locator)
             self.input_value(product_name_locator, product_name)

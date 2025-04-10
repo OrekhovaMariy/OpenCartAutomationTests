@@ -7,7 +7,6 @@ from diplomnaya_open_cart_project.pages.wish_list_page import WishListPage
 from diplomnaya_open_cart_project.pages.locators import (LoginPageLocator, MainPageLocator, ProductPageLocator,
                                                          WishListPageLocator)
 from diplomnaya_open_cart_project.test_data.tests_data import LOGIN_URL, MAIN_URL, BASE_URL
-from diplomnaya_open_cart_project.test_data.tests_data import AdministrationPageData
 from diplomnaya_open_cart_project.tests.precondition_postcondition_1 import registration_new_customer
 from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
 
@@ -26,18 +25,18 @@ def test_add_product_to_wish_list(browser, registration_new_customer, add_new_pr
     main_page = MainPage(browser)
     main_page.open(MAIN_URL)
     main_page.search_product(search_input=MainPageLocator.MAIN_SEARCH_INPUT,
-                             product_name=AdministrationPageData.PRODUCT_NAME,
+                             product_name=add_new_product["product_data"].product_name,
                              search_btn=MainPageLocator.MAIN_SEARCH_BUTTON,
                              search_result=MainPageLocator.SEARCH_PRODUCT_RESULT)
     product_page = ProductPage(browser)
     product_page.add_product_to_wish(product_cart=ProductPageLocator.PRODUCT_CART,
-                                     product_name=AdministrationPageData.PRODUCT_NAME,
+                                     product_name=add_new_product["product_data"].product_name,
                                      wish_btn=ProductPageLocator.WISH_BUTTON,
                                      add_to_wish_list_alert=ProductPageLocator.ALERT_PRODUCT_SUCCESS_ADDED,
                                      wish_list_btn=MainPageLocator.WISH_LIST_BUTTON,
                                      my_wish_list=WishListPageLocator.MY_WISH_LIST)
     wish_list = WishListPage(browser)
-    wish_list.check_product_in_wish_list(product_name=AdministrationPageData.PRODUCT_NAME,
+    wish_list.check_product_in_wish_list(product_name=add_new_product["product_data"].product_name,
                                          product_in_wish_list=WishListPageLocator.PRODUCT_IN_WISH_LIST)
     login_page.logout(my_account=LoginPageLocator.MY_ACCOUNT_BUTTON,
                      logout_btn=LoginPageLocator.LOGOUT_BUTTON,
@@ -57,7 +56,7 @@ def test_add_product_to_wish_list(browser, registration_new_customer, add_new_pr
                                        password=registration_new_customer["password"],
                                        login_btn=LoginPageLocator.LOGIN_BUTTON,
                                        my_account=WishListPageLocator.MY_WISH_LIST)
-        wish_list.check_product_in_wish_list(product_name=AdministrationPageData.PRODUCT_NAME,
+        wish_list.check_product_in_wish_list(product_name=add_new_product["product_data"].product_name,
                                              product_in_wish_list=WishListPageLocator.PRODUCT_IN_WISH_LIST)
         wish_list.delete_product_from_wish_list(delete_product_from_wish_list=WishListPageLocator.DELETE_PRODUCT_FROM_WISH_LIST,
                                                 alert_success_delete=WishListPageLocator.ALERT_DELETE_PRODUCT_FROM_WISH_LIST,

@@ -9,11 +9,11 @@ class WishListPage(BasePage):
 
     @allure.step("проверка товара в избранном")
     def check_product_in_wish_list(self, product_name, product_in_wish_list):
-        self.logger.info("Check product in wish list")
+        self.logger.info(f"Check product with name=%s in wish list" % product_name)
         try:
             product_locator = (product_in_wish_list[0], f"{product_in_wish_list[1]}'{product_name}']")
             self.get_element(product_locator)
-            self.logger.debug(f"Product in wish list was checked ")
+            self.logger.debug(f"Product in wish list exist")
             return self
         except TimeoutError:
             make_screenshot(self.browser, self.__name__, "Product not check in wish list")

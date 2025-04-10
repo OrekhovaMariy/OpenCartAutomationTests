@@ -21,7 +21,7 @@ class CustomersPage(BasePage):
 
     @allure.step("поиск пользователя в админке")
     def find_customer(self, filter_email_input, email, filter_btn, email_fild):
-        self.logger.info("Searching customer")
+        self.logger.info(f"Searching customer by email=%s" % email)
         try:
             self.input_value(filter_email_input, email)
             self.click(filter_btn)
@@ -34,25 +34,25 @@ class CustomersPage(BasePage):
 
     @allure.step("изменить email пользователя в админке")
     def change_email_customer(self, email_input, new_email, save_btn, success_alert):
-        self.logger.info("Сhange email customer")
+        self.logger.info(f"Сhange email customer on new=%s" % new_email)
         try:
             self.input_value(email_input, new_email)
             self.click(save_btn)
             self.get_element(success_alert, 10)
-            self.logger.debug(f"Customer email changed to {new_email}")
+            self.logger.debug(f"Customer email changed to new")
             return self
         except TimeoutError:
             make_screenshot(self.browser, self.__name__, "Customer email was not change")
 
     @allure.step("изменить password пользователя в админке")
     def change_password_customer(self, password_input, confirm_password_input, new_password, save_btn, success_alert):
-        self.logger.info("Сhange password of customer")
+        self.logger.info(f"Сhange password of customer on new=%s" % new_password)
         try:
             self.input_value(password_input, new_password)
             self.input_value(confirm_password_input, new_password)
             self.click(save_btn)
             self.get_element(success_alert, 10)
-            self.logger.debug(f"Customer password changed to {new_password}")
+            self.logger.debug(f"Customer password changed to new")
             return self
         except TimeoutError:
             make_screenshot(self.browser, self.__name__, "Customer password was not change")

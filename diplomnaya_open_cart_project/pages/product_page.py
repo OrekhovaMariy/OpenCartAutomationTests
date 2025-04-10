@@ -10,7 +10,7 @@ class ProductPage(BasePage):
     @allure.step("добавление товара в избранное")
     def add_product_to_wish(self, product_name, product_cart, wish_btn, add_to_wish_list_alert,
                             wish_list_btn, my_wish_list):
-        self.logger.info("Add product to wish")
+        self.logger.info(f"Add product with product_name=%s to wish list" % product_name)
         try:
             product_locator = (product_cart[0], f"{product_cart[1]}'{product_name}']")
             self.get_element(product_locator)
@@ -27,7 +27,7 @@ class ProductPage(BasePage):
     @allure.step("добавление товара в корзину")
     def add_product_to_shopping_cart(self, product_name, product_cart, add_to_shopping_cart_btn,
                                      add_to_shopping_cart_alert):
-        self.logger.info("Add product to shopping cart")
+        self.logger.info(f"Add product with name=%s to shopping cart" % product_name)
         try:
             product_locator = (product_cart[0], f"{product_cart[1]}'{product_name}']")
             self.get_element(product_locator, 5)
@@ -42,7 +42,7 @@ class ProductPage(BasePage):
     @allure.step("быстрая проверка корзины")
     def check_header_cart(self, header_cart_btn, product_name, product_name_in_header_cart, product_value_in_header_cart,
                           product_value):
-        self.logger.info("Check header shopping cart")
+        self.logger.info("Check header shopping cart for existence of product with name=%s" % product_name)
         try:
             self.click(header_cart_btn)
             product_locator = (product_name_in_header_cart[0], f"{product_name_in_header_cart[1]}'{product_name}']")

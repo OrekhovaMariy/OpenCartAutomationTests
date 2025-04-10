@@ -5,7 +5,6 @@ import random
 
 from diplomnaya_open_cart_project.tests.precondition_postcondition_3 import get_api_token, delete_product_cart
 from diplomnaya_open_cart_project.tests.precondition_postcondition_2 import add_new_product
-from diplomnaya_open_cart_project.test_data.tests_data import AdministrationPageData
 from diplomnaya_open_cart_project.rest_api.api_requests import ApiRequests
 from diplomnaya_open_cart_project.db_connection.db_class import DBConnection
 
@@ -15,7 +14,7 @@ from diplomnaya_open_cart_project.db_connection.db_class import DBConnection
 @allure.title('Проверка отображения товара в корзине, количество которого равно 1')
 def test_check_adding_product_1(browser, add_new_product, quantity=1):
     api_token = get_api_token(browser)
-    DBConnection().set_product_value(product_model=AdministrationPageData.MODEL, value=quantity)
+    DBConnection().set_product_value(product_model=add_new_product["product_data"].model, value=quantity)
     products = DBConnection().get_products_with_value(quantity)
     DBConnection().db_disconnect()
     if len(products) > 1:

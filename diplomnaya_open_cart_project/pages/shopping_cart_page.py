@@ -9,7 +9,7 @@ class ShoppingCartPage(BasePage):
 
     @allure.step("изменение количества товара в корзине")
     def change_product_quantity_in_shopping_cart(self, quantity_input, quantity, update_btn, alert_modified):
-        self.logger.info(f"Change product quantity in shopping cart to {quantity}")
+        self.logger.info(f"Change product quantity in shopping cart to quantity=%s" % quantity)
         try:
             self.get_element(quantity_input).click()
             self.get_element(quantity_input).clear()
